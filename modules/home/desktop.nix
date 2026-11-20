@@ -68,7 +68,7 @@ in
           };
 
           layout = {
-            gaps = 12;
+            gaps = 12; # 0;
             default-column-width.proportion = 0.5;
             preset-column-widths = [
               { proportion = 1.0 / 3.0; }

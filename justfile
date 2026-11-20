@@ -47,3 +47,10 @@ deploy-test host user="upwrd":
 deploy host user="upwrd":
   nixos-rebuild switch --flake .#{{host}} --target-host {{user}}@{{host}} --sudo --ask-elevate-password
 
+[group('Main')]
+apply host:
+  nixos-rebuild switch --flake .#{{host}} --sudo --ask-elevate-password
+
+[group('Main')]
+apply-test host:
+  nixos-rebuild test --flake .#{{host}} --sudo --ask-elevate-password

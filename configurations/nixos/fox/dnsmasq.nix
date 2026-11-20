@@ -9,7 +9,7 @@
       no-resolv = true;
       strict-order = true;
       server = [
-        "ts/.net/100.100.100.100"
+        "ts.net/100.100.100.100"
         "100.92.245.95"
         "9.9.9.9"
       ];
