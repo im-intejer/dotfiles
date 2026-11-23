@@ -1,8 +1,11 @@
-{config, pkgs, ...}: {
+{ config, pkgs, ... }: {
   services.pihole-ftl = {
     enable = true;
     settings.dns = {
-      upstreams = [ "1.1.1.1" "9.9.9.9" ];
+      upstreams = [
+        "1.1.1.1"
+        "9.9.9.9"
+      ];
       listeningMode = "ALL";
       rateLimit = {
         count = 20000;
@@ -19,5 +22,18 @@
   services.pihole-web = {
     enable = true;
     ports = [ 8080 ];
+  };
+
+  services.tailscale.serve = {
+    enable = true;
+
+    services = {
+      pi-hole = {
+        endpoints = {
+          "tcp:8080" = "http://localhost:8080";
+        };
+        advertised = true;
+      };
+    };
   };
 }
