@@ -7,7 +7,7 @@
     ./hardware-configuration.nix
     ../common/tailscale.nix
     ./pihole.nix
-    ./ollama.nix
+    ./llama.nix
   ];
 
   boot.loader = {

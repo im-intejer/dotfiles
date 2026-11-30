@@ -78,12 +78,24 @@ in
           };
 
           # Noctalia's settings window opens as a floating window, as its docs recommend.
-          window-rules = [{
+          window-rules = [
+
+            {
             matches = [{ app-id = "dev.noctalia.Noctalia"; }];
             open-floating = false;
             default-column-width.fixed = 1080;
             default-window-height.fixed = 920;
-          }];
+          }
+
+          {
+            geometry-corner-radius.bottom-left = 8.0;
+            geometry-corner-radius.bottom-right = 8.0;
+            geometry-corner-radius.top-left = 8.0;
+            geometry-corner-radius.top-right = 8.0;
+            clip-to-geometry = true;
+          }
+
+          ];
 
           # Lets Noctalia activate windows and notification actions.
           debug.honor-xdg-activation-with-invalid-serial = [ ];
