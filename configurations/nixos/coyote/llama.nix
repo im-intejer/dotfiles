@@ -3,10 +3,23 @@
     llama-cpp = {
       enable = true;
       openFirewall = true;
+      # Use pkgs.llama-cpp-vulkan if you want to offload layers to the Intel UHD 630 iGPU
+      package = pkgs.llama-cpp;
       settings = {
         host = "0.0.0.0";
         port = 8008;
         models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
+          "*" = {
+            threads = 6;
+            threads-batch = 6;
+            batch-size = 512;
+            ubatch-size = 256;
+            flash-attn = "on";
+            cache-type-k = "q8_0";
+            cache-type-v = "q8_0";
+            no-mlock = true;
+          };
+
           "LFM3-Omni-2B" = {
             hf-repo = "LiquidAI/LFM3-Omni-2B-GGUF";
             hf-file = "LFM3-Omni-2B-Q4_K_M.gguf";
