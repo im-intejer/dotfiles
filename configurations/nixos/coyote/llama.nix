@@ -10,8 +10,21 @@
           "LFM3-Omni-2B" = {
             hf-repo = "LiquidAI/LFM3-Omni-2B-GGUF";
             hf-file = "LFM3-Omni-2B-Q4_K_M.gguf";
-            alias = "LiquidAI/LFM3-Omni-2B-GGUF";
+            alias = "LiquidAI/LFM3-Omni-2B";
           };
+
+          "Phi-4-mini-instruct" = {
+            hf-repo = "unsloth/Phi-4-mini-instruct-GGUF";
+            hf-file = "Phi-4-mini-instruct-Q4_K_M.gguf";
+            alias = "unsloth/Phi-4-mini-instruct";
+          };
+
+          "Qwen3.5-9B-Heretic" = {
+            hf-repo = "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF";
+            hf-file = "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_M.gguf";
+            alias = "Qwen3.5-9B-Heretic";
+          };
+
         };
       };
     };
