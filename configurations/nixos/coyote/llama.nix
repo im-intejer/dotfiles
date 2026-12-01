@@ -42,6 +42,11 @@
             hf-repo = "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB";
             hf-file = "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf";
           };
+
+          "Qwen3.5-4B" = {
+            hf-repo = "unsloth/Qwen3.5-4B-GGUF";
+            hf-file = "Qwen3.5-4B-Q4_K_M.gguf";
+          };
         };
       };
     };
