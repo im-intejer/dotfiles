@@ -4,8 +4,7 @@
     llama-cpp = {
       enable = true;
       openFirewall = true;
-      # Use pkgs.llama-cpp-vulkan if you want to offload layers to the Intel UHD 630 iGPU
-      package = pkgs.llama-cpp-vulkan;
+      package = pkgs.llama-cpp; # -vulkan doesn't work as well;
       settings = {
         host = "0.0.0.0";
         port = 8008;
@@ -18,7 +17,7 @@
             flash-attn = "on";
             cache-type-k = "q8_0";
             cache-type-v = "q8_0";
-            n-gpu-layers = 99;
+            n-gpu-layers = 2;
           };
 
           "LFM3-Omni-2B" = {
@@ -39,6 +38,10 @@
             # alias = "Qwen3.5-9B-Heretic";
           };
 
+          "Nemotron-3.5-Bolt-E4B" = {
+            hf-repo = "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB";
+            hf-file = "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf";
+          };
         };
       };
     };
