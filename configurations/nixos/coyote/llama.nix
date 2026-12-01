@@ -2,6 +2,7 @@
   services.llama-cpp = {
     enable = true;
     openFirewall = true;
+    port = 8008;
    
     settings.models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
       "LFM3-Omni-2B" = {
