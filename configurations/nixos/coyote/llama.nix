@@ -17,7 +17,6 @@
             flash-attn = "on";
             cache-type-k = "q8_0";
             cache-type-v = "q8_0";
-            no-mlock = true;
           };
 
           "LFM3-Omni-2B" = {
