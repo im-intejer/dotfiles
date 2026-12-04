@@ -5,9 +5,9 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../common/tailscale.nix
-    ./pihole.nix
-    ./llama.nix
+    ../services/tailscale.nix
+    ../services/pihole.nix
+    ../services/llama.nix
   ];
 
   boot.loader = {
