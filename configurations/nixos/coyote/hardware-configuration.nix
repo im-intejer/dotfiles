@@ -40,6 +40,17 @@
     ];
   };
 
+  fileSystems."/src/nas" = {
+    device = "/dev/disk/by-uuid/e10af522-4745-4dfa-8fb5-e6e90b63e65f";
+    fsType = "ext4";
+    options = [
+      "defaults"
+      "nofail"
+      "noatime"
+      "x-systemd.device-timout=5s"
+    ];
+  };
+
   swapDevices = [
     { device = "/dev/disk/by-uuid/a39c9cd7-1ad0-4795-a09a-a6aa78c198ec"; }
   ];
