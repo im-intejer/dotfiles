@@ -1,13 +1,14 @@
 # Settings specific to this one machine, an HP EliteDesk 800 G4 running headless.
 # Reusable pieces live in /modules/nixos/ and the hardware scan lives in ./hardware-configuration.nix
 # Options are documented in configuration.nix(5) and at https://search.nixos.org/options
-{inputs, pkgs, ... }:
+{pkgs,flake, ... }: let inherit (flake) inputs; in
 {
   imports = [
     ./hardware-configuration.nix
     ../services/tailscale.nix
     ../services/pihole.nix
     ../services/llama.nix
+    ../services/samba.nix
     inputs.sops-nix.nixosModules.sops
   ];
 
