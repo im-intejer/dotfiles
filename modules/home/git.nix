@@ -21,5 +21,12 @@
       };
     };
     lazygit.enable = true;
+
+    gh = {
+      enable = true;
+      gitCredentialHelper = {
+        enable = true;
+      };
+    };
   };
 }

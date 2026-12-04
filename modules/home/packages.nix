@@ -15,7 +15,7 @@
     ripgrep # Better `grep`
     gnumake
     less # Needed for the `man home-configuration.nix` pager on Ubuntu
-    gh
+    
     just
 
     # For larping.
