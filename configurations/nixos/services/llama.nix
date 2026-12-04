@@ -55,7 +55,7 @@
       enable = true;
 
       services = {
-        "svc:llama" = {
+        "llama" = {
           endpoints = {
             "tcp:8008" = "http://localhost:8008";
           };
