@@ -40,7 +40,7 @@
 
     sops-nix = {
       url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follws = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
