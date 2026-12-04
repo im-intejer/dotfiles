@@ -55,9 +55,9 @@
       enable = true;
 
       services = {
-        "svc:llama" = {
+        "llama" = {
           endpoints = {
-            "tcp:8008" = "http://localhost:8008";
+            "tcp:443" = "http://0.0.0.0:8008";
           };
           advertised = true;
         };

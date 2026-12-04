@@ -28,9 +28,9 @@
     enable = true;
 
     services = {
-      "svc:pihole" = {
+      "pihole" = {
         endpoints = {
-          "tcp:8080" = "http://localhost:8080";
+          "tcp:443" = "http://0.0.0.0:8080";
         };
         advertised = true;
       };
