@@ -1,9 +1,25 @@
-{ flake, pkgs, ... }:
+{
+  config,
+  flake,
+  pkgs,
+  ...
+}:
 let
   inherit (flake) inputs;
 in
 {
-  imports = [ inputs.nixflix.nixosModules.default ];
+  imports = [
+    inputs.nixflix.nixosModules.default
+    inputs.sops-nix.nixosModules.sops
+  ];
+
+  sops.secrets = {
+    "services/media/radarr/api" = {};
+    "services/media/lidarr/api" = {};
+    "services/media/aurral/api" = {};
+    "users/luke/password" = {};
+  };
+  
   nixflix = {
     enable = true;
     mediaDir = "/srv/nas/media";
@@ -27,13 +43,18 @@ in
     };
 
     radarr = {
-      enable = true;
-      config = { };
+      enable = false;
+      config = {
+        apiKey = config.sops.secrets."services/media/radarr/api".path;
+      };
     };
 
     lidarr = {
       enable = true;
-      config = { };
+      config = {
+        apiKey = config.sops.secrets."services/media/lidarr/api".path;
+
+      };
     };
 
     prowlarr = {
@@ -42,12 +63,22 @@ in
     };
 
     jellyfin = {
-      enable = true;
+      enable = false;
       users = {
         admin = {
           mutable = false;
           policy.isAdministrator = true;
         };
+      };
+    };
+
+    aurral = {
+      enable = true;
+      apiKey._secret = config.sops.secrets."services/media/aurral/api".path;
+      settings.users.admin = {
+        username = "luke";
+        role = "admin";
+        password._secret = config.sops.secrets."users/luke/password".path;
       };
     };
 
@@ -57,6 +88,7 @@ in
         "Luke" = {
           userName = "luke";
           isAdmin = true;
+          password._secret = config.sops.secrets."users/luke/password".path;
         };
       };
       settings = {
