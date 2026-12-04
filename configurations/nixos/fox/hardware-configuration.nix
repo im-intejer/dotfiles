@@ -10,7 +10,6 @@
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" "wl" "applesmc" "coretemp" ];
   boot.extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
   boot.blacklistedKernelModules = [ "b43" "bcma" "brcmsmac" "ssb" ];
   services.mbpfan = {enable = true; aggressive = true;};
@@ -21,28 +20,22 @@
     builtins.elem (lib.getName pkg) [
       "broadcom-sta" # aka “wl”
     ]; 
-
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/29dc6461-6f62-4371-84f3-086f73889bec";
+    { device = "/dev/disk/by-uuid/36ba3233-90da-4775-973a-fdaa51cb40c6";
       fsType = "ext4";
     };
 
-  fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/36cececd-938c-42fc-8307-70ea45f4c08f";
-      fsType = "ext4";
-    };
-
-  fileSystems."/boot/efi" =
-    { device = "/dev/disk/by-uuid/67E3-17ED";
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/0F32-23C2";
       fsType = "vfat";
+      options = [ "fmask=0022" "dmask=0022" ];
     };
 
-  swapDevices =
-    [ { 
-        device = "/dev/disk/by-uuid/2ff8f5f3-0373-4959-91a6-08f0faafec7c";
-        options = [ "nofail" ];
-    }
-    ];
+  swapDevices = [{
+     device = "/var/lib/swapfile";
+     size = 16*1024; # 16 GiB
+} ];
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
