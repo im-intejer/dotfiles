@@ -33,8 +33,8 @@
     noctalia.url = "github:noctalia-dev/noctalia";
 
     # Nixflix input for media server
-    nixflix = {
-      url = "github:kiriwalawren/nixflix";
+    nixarr = {
+      url = "github:nix-media-server/nixarr";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
