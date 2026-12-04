@@ -30,7 +30,7 @@
     services = {
       "pihole" = {
         endpoints = {
-          "tcp:443" = "http://127.0.0.1:8080";
+          "tcp:443" = "http://0.0.0.0:8080";
         };
         advertised = true;
       };
