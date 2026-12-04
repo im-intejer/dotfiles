@@ -16,10 +16,11 @@
     gnumake
     less # Needed for the `man home-configuration.nix` pager on Ubuntu
     gh
-
     just
-  ];
 
+    # For larping.
+    fastfetch 
+  ];
   # Programs with a Home Manager module can be set up under `programs.*`.
   programs = {
     bat.enable = true; # Better `cat`
