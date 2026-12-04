@@ -31,6 +31,17 @@
     # Deliberately no `inputs.nixpkgs.follows`. Following nixpkgs would make Nix compile
     # noctalia locally, because the binary cache below only has builds against its own nixpkgs.
     noctalia.url = "github:noctalia-dev/noctalia";
+
+    # Nixflix input for media server
+    nixflix = {
+      url = "github:kiriwalawren/nixflix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follws = "nixpkgs";
+    };
   };
 
   # Pre-built noctalia binaries. Nix only honors this when you pass --accept-flake-config

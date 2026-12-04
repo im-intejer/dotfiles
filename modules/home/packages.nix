@@ -16,6 +16,11 @@
     gnumake
     less # Needed for the `man home-configuration.nix` pager on Ubuntu
 
+    # Cryptography
+    age
+    sops
+
+
     just
 
     # For larping.
