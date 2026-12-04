@@ -9,7 +9,8 @@
     ../services/pihole.nix
     ../services/llama.nix
     ../services/samba.nix
-    ../services/nixflix.nix
+    # ../services/nixflix.nix
+    ../services/media.nix
     inputs.sops-nix.nixosModules.sops
   ];
 

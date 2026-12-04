@@ -84,6 +84,7 @@ in
 
     navidrome = {
       enable = true;
+      openFirewall = true;
       users = {
         "Luke" = {
           userName = "luke";
