@@ -57,7 +57,7 @@
       services = {
         "llama" = {
           endpoints = {
-            "tcp:8008" = "http://localhost:8008";
+            "tcp:443" = "http://127.0.0.1:8008";
           };
           advertised = true;
         };
