@@ -28,7 +28,7 @@
     enable = true;
 
     services = {
-      pi-hole = {
+      "svc:pihole" = {
         endpoints = {
           "tcp:8080" = "http://localhost:8080";
         };
