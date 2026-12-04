@@ -45,15 +45,15 @@ in
     radarr = {
       enable = false;
       config = {
-        apiKey = config.sops.secrets."services/media/radarr/api".path;
+        apiKey._secret = config.sops.secrets."services/media/radarr/api".path;
       };
     };
 
     lidarr = {
       enable = true;
       config = {
-        apiKey = config.sops.secrets."services/media/lidarr/api".path;
-
+        apiKey._secret = config.sops.secrets."services/media/lidarr/api".path;
+        hostConfig.password._secret = config.sops.secrets."users/luke/password".path;
       };
     };
 
