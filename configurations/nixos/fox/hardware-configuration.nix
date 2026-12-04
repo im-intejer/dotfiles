@@ -29,7 +29,7 @@
   fileSystems."/boot" =
     { device = "/dev/disk/by-uuid/0F32-23C2";
       fsType = "vfat";
-      options = [ "fmask=0077" "dmask=0077" "umask=0077" ];
+      options = [ "fmask=0077" "dmask=0077" ];
     };
 
   swapDevices = [{
