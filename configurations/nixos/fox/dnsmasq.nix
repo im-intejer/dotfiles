@@ -1,7 +1,7 @@
-{config, pkgs, ...}: {
+{ config, pkgs, ... }: {
   networking.networkmanager.dns = "none";
   services.dnsmasq = {
-    enable  = true;
+    enable = true;
     resolveLocalQueries = true;
     settings = {
       listen-address = "127.0.0.1";
@@ -13,7 +13,7 @@
         "100.92.245.95"
         "9.9.9.9"
       ];
-      
+
     };
   };
 }

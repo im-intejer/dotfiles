@@ -9,7 +9,10 @@
   programs = {
     git = {
       enable = true;
-      ignores = [ "*~" "*.swp" ];
+      ignores = [
+        "*~"
+        "*.swp"
+      ];
       # Commits are not signed. Setting this also silences a warning about the changed default.
       signing.format = null;
       settings = {

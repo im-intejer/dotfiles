@@ -15,11 +15,11 @@
     ripgrep # Better `grep`
     gnumake
     less # Needed for the `man home-configuration.nix` pager on Ubuntu
-    
+
     just
 
     # For larping.
-    fastfetch 
+    fastfetch
   ];
   # Programs with a Home Manager module can be set up under `programs.*`.
   programs = {

@@ -2,7 +2,12 @@
 #
 # Steam needs an X11 server, which niri provides through xwayland-satellite.
 # That is configured in /modules/home/desktop.nix, so pair this with me.desktop.enable.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.me.gaming;
 in
@@ -10,13 +15,16 @@ in
   options.me.gaming.enable = lib.mkEnableOption "Steam and game helpers";
 
   config = lib.mkIf cfg.enable {
-    assertions = [{
-      assertion = pkgs.stdenv.hostPlatform.isx86_64;
-      message = "me.gaming.enable needs an x86_64 machine because Steam is x86 only.";
-    }];
+    assertions = [
+      {
+        assertion = pkgs.stdenv.hostPlatform.isx86_64;
+        message = "me.gaming.enable needs an x86_64 machine because Steam is x86 only.";
+      }
+    ];
 
     # Steam is unfree. Allow just the packages it needs.
-    nixpkgs.config.allowUnfreePredicate = pkg:
+    nixpkgs.config.allowUnfreePredicate =
+      pkg:
       builtins.elem (lib.getName pkg) [
         "steam"
         "steam-original"

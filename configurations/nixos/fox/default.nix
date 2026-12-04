@@ -3,7 +3,7 @@
 # Fox is a 2017 Macbook Air running NixOS.
 # CPU: Intel i5-5350U @ 1.7Ghz
 # 8 GB RAM | 512 GB SSD (256 GB dedicated to NixOS)
- 
+
 { flake, ... }:
 let
   inherit (flake) inputs;

@@ -2,11 +2,23 @@
 #
 # Each name needs a Home Manager file at configurations/home/<name>.nix.
 # Hosts list their users explicitly, for example `myusers = [ "upwrd" ];`
-{ flake, pkgs, lib, config, ... }:
+{
+  flake,
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 let
   inherit (flake.inputs) self;
-  mapListToAttrs = m: f:
-    lib.listToAttrs (map (name: { inherit name; value = f name; }) m);
+  mapListToAttrs =
+    m: f:
+    lib.listToAttrs (
+      map (name: {
+        inherit name;
+        value = f name;
+      }) m
+    );
 in
 {
   options.myusers = lib.mkOption {
@@ -17,14 +29,17 @@ in
   };
 
   config = {
-    assertions = [{
-      assertion = config.myusers != [ ];
-      message = "Set `myusers` in your host file, otherwise nobody can log in.";
-    }];
+    assertions = [
+      {
+        assertion = config.myusers != [ ];
+        message = "Set `myusers` in your host file, otherwise nobody can log in.";
+      }
+    ];
 
     # For home-manager to work.
     # https://github.com/nix-community/home-manager/issues/4026#issuecomment-1565487545
-    users.users = mapListToAttrs config.myusers (name:
+    users.users = mapListToAttrs config.myusers (
+      name:
       lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
         home = "/Users/${name}";
       }

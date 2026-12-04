@@ -5,7 +5,12 @@
 #   shell          Noctalia, configured per user in /modules/home/desktop.nix
 #
 # GNOME is intentionally absent. Nothing here pulls in X11 or GDM.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.me.desktop;
 in
@@ -62,6 +67,6 @@ in
 
     # Give every user's Home Manager config the same switch, so /modules/home/desktop.nix
     # writes the matching per-user settings.
-    home-manager.sharedModules = [{ me.desktop.enable = lib.mkDefault true; }];
+    home-manager.sharedModules = [ { me.desktop.enable = lib.mkDefault true; } ];
   };
 }

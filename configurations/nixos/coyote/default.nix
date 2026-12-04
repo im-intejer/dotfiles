@@ -1,7 +1,7 @@
 # Apply this config with `just run` or `sudo nixos-rebuild switch --flake .#coyote`
 
 # Coyote is an HP EliteDesk 800 G4 running NixOS.
- 
+
 { flake, ... }:
 let
   inherit (flake) inputs;

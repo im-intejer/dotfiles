@@ -25,7 +25,10 @@
 
   services.tailscale = {
     useRoutingFeatures = "server";
-    extraSetFlags = [ "--advertise-exit-node" "--accept-dns=false"];
+    extraSetFlags = [
+      "--advertise-exit-node"
+      "--accept-dns=false"
+    ];
   };
 
   time.timeZone = "America/Chicago";
