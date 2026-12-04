@@ -5,7 +5,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../common/tailscale.nix
+    ../services/tailscale.nix
   ];
 
   # UEFI boot loader
