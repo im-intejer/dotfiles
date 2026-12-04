@@ -40,7 +40,7 @@
     ];
   };
 
-  fileSystems."/src/nas" = {
+  fileSystems."/srv/nas" = {
     device = "/dev/disk/by-uuid/e10af522-4745-4dfa-8fb5-e6e90b63e65f";
     fsType = "ext4";
     options = [
