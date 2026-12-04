@@ -1,4 +1,9 @@
-{ config, pkgs, ... }: {
+{ flake, pkgs, ... }:
+let
+  inherit (flake) inputs;
+in
+{
+  imports = [ inputs.nixflix.nixosModules.default ];
   nixflix = {
     enable = true;
     mediaDir = "/srv/nas/media";
