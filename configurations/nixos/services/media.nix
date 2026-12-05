@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 let
   musicDir = "/srv/nas/media/music";
 in
@@ -33,7 +33,6 @@ in
       openFirewall = true;
 
       dataDir = "/var/lib/aurral";
-      openFirewall = true;
       directories = [ musicDir ];
 
       environment = {
