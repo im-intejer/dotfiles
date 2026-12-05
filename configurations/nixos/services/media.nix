@@ -7,4 +7,10 @@
       MusicFolder = "/srv/nas/media/music";
     };
   };
+
+  services.aurral = {
+    enable = true;
+    dataDir = "/var/lib/aurral";
+    openFirewall = true;
+  };
 }
