@@ -1,19 +1,48 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, ... }:
+let
+  musicDir = "/srv/nas/media/music";
+in
+
+{
+  users.groups.media = { };
+  users.users.aurral.extraGroups = [ "media" ];
+  users.users.navidrome.extraGroups = [ "media" ];
+
+  systemd.tmpfiles.rules = [
+    "d ${musicDir} 2775 aurral media -"
+  ];
+
   services = {
     navidrome = {
       enable = true;
+      group = "media";
       openFirewall = true;
       settings = {
         Address = "0.0.0.0";
-        MusicFolder = "/srv/nas/media/music";
+        Port = 4533;
+        MusicFolder = musicDir;
+        AutoImportPlaylists = true;
+
       };
     };
 
     aurral = {
       enable = true;
+      port = 3001;
+      group = "media";
+      openFirewall = true;
+
       dataDir = "/var/lib/aurral";
       openFirewall = true;
-      directories = [ "/srv/nas/media/music" ];
+      directories = [ musicDir ];
+
+      environment = {
+        FILE_BROWSE_ROOTS = musicDir;
+        LIBRARY_FOLDER = musicDir;
+      };
     };
   };
+
+  systemd.services.aurral.serviceConfig.UMask = lib.mkForce "0002";
+
 }
