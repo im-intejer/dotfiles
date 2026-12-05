@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 let
   musicDir = "/srv/nas/media/music";
 in
@@ -9,7 +14,7 @@ in
   users.users.navidrome.extraGroups = [ "media" ];
 
   systemd.tmpfiles.rules = [
-    "d ${musicDir} 2775 aurral media -"
+    "d ${musicDir} 2775 media -"
   ];
 
   services = {
@@ -41,7 +46,8 @@ in
       };
     };
   };
-
-  systemd.services.aurral.serviceConfig.UMask = lib.mkForce "0002";
-
+  systemd.services.aurral.serviceConfig = {
+    UMask = lib.mkForce "0002";
+    ReadWritePaths = [ "/srv/nas/media/music" ];
+  };
 }
