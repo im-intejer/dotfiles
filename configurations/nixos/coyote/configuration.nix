@@ -63,10 +63,7 @@
       kitty.terminfo
     ];
   };
-
-
   
-
   # Key only login. Port 22 is opened once, here, for the LAN. Tailscale traffic is
   # already allowed through its trusted interface, so SSH also works over the tailnet.
   services.openssh = {

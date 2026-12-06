@@ -27,7 +27,7 @@ in
         Port = 4533;
         MusicFolder = musicDir;
         AutoImportPlaylists = true;
-
+        Scanner.PurgeMissing = "full";
       };
     };
 
