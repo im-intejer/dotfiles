@@ -10,7 +10,7 @@ in
 
 {
   users.groups.media = { };
-  users.users.aurral.extraGroups = [ "media" ];
+  # users.users.aurral.extraGroups = [ "media" ];
   users.users.navidrome.extraGroups = [ "media" ];
 
   systemd.tmpfiles.rules = [
@@ -31,23 +31,23 @@ in
       };
     };
 
-    aurral = {
-      enable = true;
-      port = 3001;
-      group = "media";
-      openFirewall = true;
+    # aurral = {
+    #   enable = true;
+    #   port = 3001;
+    #   group = "media";
+    #   openFirewall = true;
 
-      dataDir = "/var/lib/aurral";
-      directories = [ musicDir ];
+    #   dataDir = "/var/lib/aurral";
+    #   directories = [ musicDir ];
 
-      environment = {
-        FILE_BROWSE_ROOTS = musicDir;
-        LIBRARY_FOLDER = musicDir;
-      };
-    };
+    #   environment = {
+    #     FILE_BROWSE_ROOTS = musicDir;
+    #     LIBRARY_FOLDER = musicDir;
+    #   };
+    # };
   };
-  systemd.services.aurral.serviceConfig = {
-    UMask = lib.mkForce "0002";
-    ReadWritePaths = [ "/srv/nas/media/music" ];
-  };
+  # systemd.services.aurral.serviceConfig = {
+  #   UMask = lib.mkForce "0002";
+  #   ReadWritePaths = [ "/srv/nas/media/music" ];
+  # };
 }
