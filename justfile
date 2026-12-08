@@ -46,3 +46,22 @@ deploy-test host user="upwrd":
 [group('Main')]
 deploy host user="upwrd":
   nixos-rebuild switch --flake .#{{host}} --target-host {{user}}@{{host}} --sudo --ask-elevate-password
+
+[group('Main')]
+apply host:
+  sudo nixos-rebuild switch --flake .#{{host}}
+
+[group('Main')]
+apply-test host:
+  sudo nixos-rebuild test --flake .#{{host}}
+
+# Build here, then test-activate on a remote NixOS host. Does not change the boot default,
+# so a power cycle returns the host to its last good generation.
+[group('Main')]
+deploy-test host user="upwrd":
+  nixos-rebuild test --flake .#{{host}} --target-host {{user}}@{{host}} --sudo --ask-elevate-password
+
+# Build here and switch a remote NixOS host to the new configuration permanently
+[group('Main')]
+deploy host user="upwrd":
+  nixos-rebuild switch --flake .#{{host}} --target-host {{user}}@{{host}} --sudo --ask-elevate-password
