@@ -1,16 +1,13 @@
 # Settings specific to this one machine, an HP EliteDesk 800 G4 running headless.
 # Reusable pieces live in /modules/nixos/ and the hardware scan lives in ./hardware-configuration.nix
 # Options are documented in configuration.nix(5) and at https://search.nixos.org/options
-{pkgs,flake, ... }: let inherit (flake) inputs; in
+{ pkgs, flake, ... }:
+let
+  inherit (flake) inputs;
+in
 {
   imports = [
     ./hardware-configuration.nix
-    ../services/tailscale.nix
-    ../services/pihole.nix
-    ../services/llama.nix
-    ../services/samba.nix
-    # ../services/nixflix.nix
-    ../services/media.nix
     inputs.sops-nix.nixosModules.sops
   ];
 
@@ -27,6 +24,7 @@
     };
   };
 
+  # The base Tailscale setup lives in /modules/nixos/services/tailscale.nix
   services.tailscale = {
     useRoutingFeatures = "server";
     extraSetFlags = [
@@ -55,7 +53,7 @@
   sops.defaultSopsFile = ./secrets/secrets.yaml;
   sops.defaultSopsFormat = "yaml";
   sops.age.keyFile = "/home/upwrd/.config/sops/age/keys.txt";
-  
+
   environment = {
     systemPackages = with pkgs; [
       vim
@@ -63,12 +61,12 @@
       kitty.terminfo
     ];
   };
-  
+
   # Key only login. Port 22 is opened once, here, for the LAN. Tailscale traffic is
   # already allowed through its trusted interface, so SSH also works over the tailnet.
   services.openssh = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
     settings = {
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;

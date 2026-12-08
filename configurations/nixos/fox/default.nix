@@ -21,4 +21,5 @@ in
   # Feature switches
   me.desktop.enable = true; # niri + Noctalia + graphical login screen
   me.gaming.enable = true; # Steam
+  me.services.tailscale.enable = true;
 }

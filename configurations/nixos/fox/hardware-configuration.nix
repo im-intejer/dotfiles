@@ -22,31 +22,9 @@
     "sd_mod"
   ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [
-    "kvm-intel"
-    "wl"
-    "applesmc"
-    "coretemp"
-  ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
-  boot.blacklistedKernelModules = [
-    "b43"
-    "bcma"
-    "brcmsmac"
-    "ssb"
-  ];
-  services.mbpfan = {
-    enable = true;
-    aggressive = true;
-  };
-  # services.auto-cpufreq.enable = true;
+  boot.kernelModules = [ "kvm-intel" ];
+  boot.extraModulePackages = [ ];
 
-  # FIX: bradcom_sta marked insecure
-  nixpkgs.config.allowInsecurePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "broadcom-sta" # aka “wl”
-    ];
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/36ba3233-90da-4775-973a-fdaa51cb40c6";
     fsType = "ext4";

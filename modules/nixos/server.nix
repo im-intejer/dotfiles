@@ -47,6 +47,8 @@ in
       dates = "weekly";
       options = "--delete-older-than 14d";
     };
+    # The system collector covers this machine, so turn off the per-user one in modules/home/gc.nix.
+    home-manager.sharedModules = [ { nix.gc.automatic = false; } ];
     nix.optimise.automatic = true;
     services.journald.settings.Journal.SystemMaxUse = "500M";
     services.fstrim.enable = true;

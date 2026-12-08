@@ -47,7 +47,7 @@
       "defaults"
       "nofail"
       "noatime"
-      "x-systemd.device-timout=5s"
+      "x-systemd.device-timeout=5s"
     ];
   };
 

@@ -5,6 +5,8 @@
 #   me.desktop.enable  (desktop.nix)  niri + Noctalia + login screen
 #   me.gaming.enable   (gaming.nix)   Steam
 #   me.server.enable   (server.nix)   headless self-recovery defaults
+#   me.services.*      (services/)    one switch per service, see services/default.nix
+#   me.proxy.enable    (services/proxy.nix)  Caddy with one subdomain per service
 { ... }:
 {
   imports = [
@@ -12,6 +14,6 @@
     ./desktop.nix
     ./gaming.nix
     ./server.nix
+    ./services
   ];
-
 }
