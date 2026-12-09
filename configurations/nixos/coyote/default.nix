@@ -23,7 +23,7 @@ in
     sshKeys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP8F0zWwhg4pmbR7m9NuiJIttD00J9QiSxJ8ps0/0W7u upwrd@fox"
     ];
-
+  };
 
   me = {
     # Feature switches
@@ -47,11 +47,11 @@ in
       # Found via tailscale ip -4
       address = "100.92.245.95";
       acme.dns = ''
-          porkbun {
-            api_key {env.PORKBUN_API_KEY}
-            api_secret_key {env.PORKBUN_API_SECRET_KEY}
-          }
-        '';
+        porkbun {
+          api_key {env.PORKBUN_API_KEY}
+          api_secret_key {env.PORKBUN_API_SECRET_KEY}
+        }
+      '';
     };
   };
 }
