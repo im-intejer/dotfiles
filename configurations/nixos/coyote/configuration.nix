@@ -94,7 +94,7 @@ in
     };
     environmentFile = config.sops.secrets."caddy/env".path;
     # Remove this line once everything works. Staging certificates are untrusted.
-    acmeCA = "https://acme-staging-v02.api.letsencrypt.org/directory";
+    # acmeCA = "https://acme-staging-v02.api.letsencrypt.org/directory";
   };
   sops.secrets."caddy/env" = {
     restartUnits = [ "caddy.service" ];
