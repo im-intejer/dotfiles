@@ -11,7 +11,7 @@
       enableCompletion = true;
       oh-my-zsh = {
         enable = true;
-        theme = "robbyrussell";
+        theme = "frontcube";
 
         plugins = [
           "git"
