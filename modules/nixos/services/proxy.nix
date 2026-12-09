@@ -16,6 +16,8 @@ let
       ''
         tls {
           dns ${cfg.acme.dns}
+          resolvers 1.1.1.1 9.9.9.9
+          propagation_timeout 10m
         }
       ''
     else
