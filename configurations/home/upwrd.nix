@@ -18,7 +18,6 @@ in
     username = "upwrd";
     fullname = "Luke Davis";
     email = "lukendavis7@gmail.com";
-    shell = pkgs.zsh;
 
   };
 
