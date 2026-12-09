@@ -96,8 +96,9 @@ in
     # Remove this line once everything works. Staging certificates are untrusted.
     acmeCA = "https://acme-staging-v02.api.letsencrypt.org/directory";
   };
-
-  sops.secrets."caddy/env" = { };
+  sops.secrets."caddy/env" = {
+    restartUnits = [ "caddy.service" ];
+  };
 
   # Leave this at the release of the first install. Read `man configuration.nix` before changing it.
   system.stateVersion = "26.05";
