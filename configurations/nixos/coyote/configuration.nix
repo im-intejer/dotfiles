@@ -1,7 +1,13 @@
 # Settings specific to this one machine, an HP EliteDesk 800 G4 running headless.
 # Reusable pieces live in /modules/nixos/ and the hardware scan lives in ./hardware-configuration.nix
 # Options are documented in configuration.nix(5) and at https://search.nixos.org/options
-{ pkgs, flake, ... }:
+{
+  config,
+  pkgs,
+  flake,
+  lib,
+  ...
+}:
 let
   inherit (flake) inputs;
 in
@@ -80,6 +86,18 @@ in
       PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
     };
   };
+
+  services.caddy = {
+    package = pkgs.caddy.withPlugins {
+      plugins = [ "github.com/caddy-dns/porkbun@v0.3.1" ];
+      hash = lib.fakeHash;
+    };
+    environmentFile = config.sops.secrets."caddy/env".path;
+    # Remove this line once everything works. Staging certificates are untrusted.
+    acmeCA = "https://acme-staging-v02.api.letsencrypt.org/directory";
+  };
+
+  sops.secrets."caddy/env" = { };
 
   # Leave this at the release of the first install. Read `man configuration.nix` before changing it.
   system.stateVersion = "26.05";

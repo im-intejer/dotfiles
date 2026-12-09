@@ -34,10 +34,15 @@ in
     # Every service above that has a web UI gets <name>.home.arpa through Caddy.
     proxy = {
       enable = true;
-      domain = "home.arpa";
-      # Coyote's LAN address. Pi-hole answers every name under the domain with it.
+      domain = "home.intejer.dev";
       # Found via tailscale ip -4
       address = "100.92.245.95";
+      acme.dns = ''
+          porkbun {
+            api_key {env.PORKBUN_API_KEY}
+            api_secret_key {env.PORKBUN_API_SECRET_KEY}
+          }
+        '';
     };
   };
 }

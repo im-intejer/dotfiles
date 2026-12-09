@@ -36,6 +36,19 @@ in
       };
       description = "Subdomain name mapped to the local port of the service. Filled in by the service modules";
     };
+
+    acme.dns = lib.mkOption {
+      type = lib.types.nullOr lib.types.lines;
+      default = null;
+      description = "Body of the Caddy `tls {dns ...}` directive. Null fallsback to `tls`";
+    };
+
+    extraConfig = lib.mkOption {
+      type = lib.types.attrsOf lib.types.lines;
+      default = { };
+      description = "Extra Caddy directives for one service, like auth";
+    };
+
   };
 
   config = lib.mkIf cfg.enable {
@@ -58,6 +71,26 @@ in
         }
       ) cfg.services;
     };
+
+    tlsConfig =
+      if cfg.acme.dns != null then
+        ''
+          tls {
+            dns ${cfg.acme.dns}
+          }
+        ''
+      else
+        "tls internal";
+
+    routes = lib.concatStringsSep "\n" (
+      lib.mapAttrsToList (name: port: ''
+        @${name} host ${name}.${cfg.domain}
+        handle @${name} {
+          ${cfg.extraConfig.${name} or ""}
+          reverse_proxy 127.0.0.1:${toString port}
+        }
+      '') cfg.services
+    );
 
     # If I ever get my own router, then this can open for LAN access.
     # On shared wifi this is very dangerous.
