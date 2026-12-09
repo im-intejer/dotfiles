@@ -20,6 +20,22 @@ let
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
   homeFile = name: self + /configurations/home/${name}.nix;
+
+  shellPackages = {
+    bash = pkgs.bashInteractive;
+    zsh = pkgs.zsh;
+    fish = pkgs.fish;
+  };
+
+  # Shells that have a system-level `programs.<name>.enable` switch.
+  # bash is always present, so it has none.
+  shellsWithSystemModule = [
+    "zsh"
+    "fish"
+  ];
+
+  usedShells = lib.unique (lib.mapAttrsToList (_: u: u.shell) config.myusers);
+
 in
 {
   options.myusers = lib.mkOption {
@@ -50,6 +66,11 @@ in
               `admin`, and networkmanager is added whenever NetworkManager is enabled.
               Ignored on macOS.
             '';
+          };
+          shell = lib.mkOption {
+            type = lib.types.enum (lib.attrNames shellPackages);
+            default = "zsh";
+            description = "Login shell of this user. Ignored on macOS, where the account shell is a system setting.";
           };
           sshKeys = lib.mkOption {
             type = lib.types.listOf lib.types.str;
@@ -90,6 +111,7 @@ in
       else
         {
           isNormalUser = true;
+          shell = shellPackages.${u.shell};
           extraGroups = lib.unique (
             lib.optional u.admin "wheel"
             ++ lib.optional config.networking.networkmanager.enable "networkmanager"
@@ -99,14 +121,28 @@ in
         }
     ) config.myusers;
 
+    programs = lib.genAttrs (lib.filter (s: lib.elem s shellsWithSystemModule) usedShells) (_: {
+      enable = true;
+    });
+
     home-manager.users = lib.mapAttrs (name: u: {
       imports = [
         (homeFile name)
         u.home
       ];
+      programs.${u.shell}.enable = lib.mkDefault true;
     }) config.myusers;
+    
+    nix = {
+      # All users can add Nix caches.
+      settings.trusted-users = [ "root" ] ++ lib.attrNames config.myusers;
 
-    # All users can add Nix caches.
-    nix.settings.trusted-users = [ "root" ] ++ lib.attrNames config.myusers;
+      # nixos-unified sets this as a plain string, which current nixpkgs rejects.
+      # A list at normal priority overrides its default.
+      settings.experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+    };
   };
 }

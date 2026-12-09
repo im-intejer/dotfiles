@@ -2,7 +2,7 @@
 
 # Coyote is an HP EliteDesk 800 G4 running NixOS.
 
-{ flake, ... }:
+{ flake, pkgs, ... }:
 let
   inherit (flake) inputs;
   inherit (inputs) self;
@@ -20,6 +20,7 @@ in
       "samba"
       "media"
     ];
+    shell = pkgs.zsh;
     sshKeys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP8F0zWwhg4pmbR7m9NuiJIttD00J9QiSxJ8ps0/0W7u upwrd@fox"
     ];

@@ -14,10 +14,6 @@
       type = lib.types.str;
       description = "Your email for use in Git config";
     };
-    shell = lib.mkOption {
-      type = lib.types.package;
-      description = "The default shell for this user";
-    };
     desktop.enable = lib.mkEnableOption ''
       the niri and Noctalia desktop for this user (Linux only).
       On NixOS this is switched on for you by `me.desktop.enable` in the host file
