@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.me.services.samba;
 in
@@ -11,7 +16,6 @@ in
       samba = {
         enable = true;
         openFirewall = false;
-        
 
         package = pkgs.samba4Full;
 
@@ -21,6 +25,9 @@ in
             "server string" = "nixos-nas";
             "security" = "user";
             "min protocol" = "SMB2";
+
+            "interfaces" = "lo tailscale0";
+            "bind interfaces only" = "yes";
 
             "vfs objects" = "catia fruit streams_xattr";
             "fruit:metadata" = "stream";
@@ -53,10 +60,6 @@ in
         };
       };
 
-      samba-wsdd = {
-        enable = true;
-        openFirewall = false;
-      };
     };
   };
 }
