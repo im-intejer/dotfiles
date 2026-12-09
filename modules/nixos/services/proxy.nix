@@ -28,7 +28,9 @@ let
       @${name} host ${name}.${cfg.domain}
       handle @${name} {
         ${cfg.extraConfig.${name} or ""}
-        reverse_proxy 127.0.0.1:${toString port}
+        reverse_proxy 127.0.0.1:${toString port} {
+          ${cfg.upstreamConfig.${name} or ""}
+        }
       }
     '') cfg.services
   );
@@ -70,6 +72,12 @@ in
       type = lib.types.attrsOf lib.types.lines;
       default = { };
       description = "Extra Caddy directives for one service, like auth";
+    };
+
+    upstreamConfig = lib.mkOption {
+      type = lib.types.attrsOf lib.types.lines;
+      default = { };
+      description = "Extra directives inside one service's reverse_proxy block";
     };
 
   };

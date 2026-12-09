@@ -36,5 +36,7 @@ in
     };
 
     me.proxy.services.pihole = 8080;
+    me.proxy.upstreamConfig.pihole = "header_up Host {upstream_hostport}";
+
   };
 }
