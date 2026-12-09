@@ -10,6 +10,27 @@
 { config, lib, ... }:
 let
   cfg = config.me.proxy;
+
+  tlsConfig =
+    if cfg.acme.dns != null then
+      ''
+        tls {
+          dns ${cfg.acme.dns}
+        }
+      ''
+    else
+      "tls internal";
+
+  routes = lib.concatStringsSep "\n" (
+    lib.mapAttrsToList (name: port: ''
+      @${name} host ${name}.${cfg.domain}
+      handle @${name} {
+        ${cfg.extraConfig.${name} or ""}
+        reverse_proxy 127.0.0.1:${toString port}
+      }
+    '') cfg.services
+  );
+
 in
 {
   options.me.proxy = {
@@ -61,36 +82,14 @@ in
 
     services.caddy = {
       enable = true;
-      virtualHosts = lib.mapAttrs' (
-        name: port:
-        lib.nameValuePair "${name}.${cfg.domain}" {
-          extraConfig = ''
-            tls internal
-            reverse_proxy 127.0.0.1:${toString port}
-          '';
+      virtualHosts."*.${cfg.domain}".extraConfig = ''
+        ${tlsConfig}
+        ${routes}
+        handle {
+          abort
         }
-      ) cfg.services;
+      '';
     };
-
-    tlsConfig =
-      if cfg.acme.dns != null then
-        ''
-          tls {
-            dns ${cfg.acme.dns}
-          }
-        ''
-      else
-        "tls internal";
-
-    routes = lib.concatStringsSep "\n" (
-      lib.mapAttrsToList (name: port: ''
-        @${name} host ${name}.${cfg.domain}
-        handle @${name} {
-          ${cfg.extraConfig.${name} or ""}
-          reverse_proxy 127.0.0.1:${toString port}
-        }
-      '') cfg.services
-    );
 
     # If I ever get my own router, then this can open for LAN access.
     # On shared wifi this is very dangerous.
