@@ -14,7 +14,16 @@ in
   ];
 
   # Users on this machine. Each one needs configurations/home/<name>.nix
-  myusers = [ "upwrd" ];
+  myusers.upwrd = {
+    admin = true;
+    extraGroups = [
+      "samba"
+      "media"
+    ];
+    sshKeys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP8F0zWwhg4pmbR7m9NuiJIttD00J9QiSxJ8ps0/0W7u upwrd@fox"
+    ];
+
 
   me = {
     # Feature switches

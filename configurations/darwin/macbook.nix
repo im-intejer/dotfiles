@@ -18,7 +18,7 @@ in
   nixpkgs.hostPlatform = "aarch64-darwin"; # Use "x86_64-darwin" on an Intel Mac
 
   # Must match your macOS account name and have a file at configurations/home/<name>.nix
-  myusers = [ "upwrd" ];
+  myusers.lukedavis = { };
 
   # If you installed Nix with the Determinate installer, let it manage Nix instead.
   # nix.enable = false;

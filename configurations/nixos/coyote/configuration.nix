@@ -43,19 +43,6 @@ in
   i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "us";
 
-  # The account itself comes from `myusers`.
-  users.users.upwrd = {
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-      "samba"
-      "media"
-    ];
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP8F0zWwhg4pmbR7m9NuiJIttD00J9QiSxJ8ps0/0W7u upwrd@fox"
-    ];
-  };
-
   sops.defaultSopsFile = ./secrets/secrets.yaml;
   sops.defaultSopsFormat = "yaml";
   sops.age.keyFile = "/home/upwrd/.config/sops/age/keys.txt";

@@ -15,11 +15,11 @@ in
     ./configuration.nix
   ];
 
-  # Users on this machine. Each one needs configurations/home/<name>.nix
-  myusers = [ "upwrd" ];
-
-  # Feature switches
-  me.desktop.enable = true; # niri + Noctalia + graphical login screen
-  me.gaming.enable = true; # Steam
-  me.services.tailscale.enable = true;
+  myusers.upwrd.admin = true;
+  me = {
+    # Feature switches
+    desktop.enable = true; # niri + Noctalia + graphical login screen
+    gaming.enable = true; # Steam
+    services.tailscale.enable = true;
+  };
 }
