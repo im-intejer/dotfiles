@@ -12,10 +12,6 @@ in
 
   # SMB is not HTTP, so it cannot sit behind the reverse proxy and keeps its own firewall rules.
   config = lib.mkIf cfg.enable {
-    systemd.services.samba-smbd = {
-      after = [ "tailscaled.service" ];
-      wants = [ "tailscaled.service" ];
-    };
 
     services = {
       samba = {
@@ -31,9 +27,6 @@ in
             "server string" = "nixos-nas";
             "security" = "user";
             "min protocol" = "SMB2";
-
-            "interfaces" = "lo tailscale0";
-            "bind interfaces only" = "yes";
 
             "vfs objects" = "catia fruit streams_xattr";
             "fruit:metadata" = "stream";
