@@ -12,10 +12,16 @@ in
 
   # SMB is not HTTP, so it cannot sit behind the reverse proxy and keeps its own firewall rules.
   config = lib.mkIf cfg.enable {
+    systemd.services.samba-smbd = {
+      after = [ "tailscaled.service" ];
+      wants = [ "tailscaled.service" ];
+    };
+
     services = {
       samba = {
         enable = true;
         openFirewall = false;
+        nmbd.enable = false;
 
         package = pkgs.samba4Full;
 
