@@ -121,8 +121,9 @@ in
         }
     ) config.myusers;
 
-    programs = lib.genAttrs (lib.filter (s: lib.elem s shellsWithSystemModule) usedShells) (_: {
-      enable = true;
+    # Names are static (they come from a fixed list). Only the values depend on the users.
+    programs = lib.genAttrs shellsWithSystemModule (shell: {
+      enable = lib.mkIf (lib.elem shell usedShells) true;
     });
 
     home-manager.users = lib.mapAttrs (name: u: {
@@ -130,9 +131,12 @@ in
         (homeFile name)
         u.home
       ];
-      programs.${u.shell}.enable = lib.mkDefault true;
+      # Static names again. Each shell is switched on only for users who picked it.
+      programs = lib.genAttrs (lib.attrNames shellPackages) (shell: {
+        enable = lib.mkIf (u.shell == shell) (lib.mkDefault true);
+      });
     }) config.myusers;
-    
+
     nix = {
       # All users can add Nix caches.
       settings.trusted-users = [ "root" ] ++ lib.attrNames config.myusers;
