@@ -9,7 +9,7 @@
     cachix
     nil # Nix language server
     nix-info
-    nixpkgs-fmt
+    nixfmt
 
     # Unix tools
     ripgrep # Better `grep`
