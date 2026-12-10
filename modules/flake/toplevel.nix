@@ -8,7 +8,7 @@
   ];
   perSystem = { self', pkgs, ... }: {
     # For 'nix fmt'
-    formatter = pkgs.nixfmt;
+    formatter = pkgs.nixfmt-tree;
 
     # Enables 'nix run' to activate.
     packages.default = self'.packages.activate;
