@@ -11,7 +11,7 @@ in
     users.users.navidrome.extraGroups = [ "media" ];
 
     systemd.tmpfiles.rules = [
-      "d ${musicDir} 2775 media -"
+      "d ${musicDir} 2775 root media -"
     ];
 
     services.navidrome = {

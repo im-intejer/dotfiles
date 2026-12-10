@@ -237,7 +237,7 @@ in
                 
                 clipboard_placement = "floating";
                 clipboard_position = "auto";
-                open_near_click_clipboard = "true";
+                open_near_click_clipboard = true;
               };
             };
 
@@ -262,7 +262,7 @@ in
             bar.default = {
               enabled = true;
               position = "top";
-              auto_hide = "false";
+              auto_hide = false;
               reserve_space = true;
               radius = 0;
               concave_edge_corners = false;

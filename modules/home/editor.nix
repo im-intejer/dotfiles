@@ -36,22 +36,19 @@
     };
 
     languages = {
-      language-server.rust-analyzer.config.check.command = "clippy";
+      language-server.rust-analyzer.config = {
+        check.command = "clippy";
 
-      rust = [
-        {
-          config = {
-            inlayHints = {
-              bindingModeHints.enable = false;
-              closingBraceHints.minLines = 10;
-              closureReturnTypeHints.enable = "with_block";
-              discriminantHints.enable = "fieldless";
-              lifetimeElisionHints.enable = "skip_trivial";
-              typeHints.hideClosureInitialization = false;
-            };
-          };
-        }
-      ];
+        inlayHints = {
+          bindingModeHints.enable = false;
+          closingBraceHints.minLines = 10;
+          closureReturnTypeHints.enable = "with_block";
+          discriminantHints.enable = "fieldless";
+          lifetimeElisionHints.enable = "skip_trivial";
+          typeHints.hideClosureInitialization = false;
+        };
+
+      };
 
       language = [
         {
