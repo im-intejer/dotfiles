@@ -59,7 +59,6 @@ let
             "${prefix}${name}";
 
         isBranch = lib.hasSuffix suffix name;
-        #isBranch = builtins.isAttrs value && lib.any builtins.isAttrs (builtins.attrValues value);
       in
       if isBranch then flattenBinds strip newPrefix value else { ${newPrefix} = value; }
     ) set;
@@ -94,6 +93,7 @@ let
       "L".action.focus-column-right = [ ];
       "K".action.focus-window-up = [ ];
       "J".action.focus-window-down = [ ];
+
       # Rearrange
       "Ctrl+" = {
         "Left".action.move-column-left = [ ];
@@ -147,7 +147,6 @@ let
 
   XF86Binds = flattenBinds true "" {
     "XF86+" = {
-
       "AudioRaiseVolume" = {
         action = noctalia "volume-up";
         allow-when-locked = true;
@@ -172,6 +171,8 @@ let
   };
 
   binds = regularBinds // XF86Binds // workspaceBinds;
+
+  cornerRadius = 8.0;
 
 in
 {
@@ -238,10 +239,10 @@ in
 
                 {
                   geometry-corner-radius = {
-                    bottom-left = 8.0;
-                    bottom-right = 8.0;
-                    top-left = 8.0;
-                    top-right = 8.0;
+                    bottom-left = cornerRadius;
+                    bottom-right = cornerRadius;
+                    top-left = cornerRadius;
+                    top-right = cornerRadius;
                   };
                   clip-to-geometry = true;
                 }
