@@ -138,6 +138,15 @@ in
     }) config.me.users;
 
     nix = {
+      extra-substituters = [
+        "https://nix-community.cachix.org"
+        "https://cachix.org"
+      ];
+      extra-trusted-public-keys = [
+        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+        "numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE="
+      ];
+
       # All users can add Nix caches.
       settings.trusted-users = [ "root" ] ++ lib.attrNames config.me.users;
 
