@@ -1,7 +1,7 @@
 # Declares which users a machine has, for both NixOS and nix-darwin.
 #
 # A host describes each user in one place, for example
-#   myusers.upwrd = {
+#   me.users.upwrd = {
 #     admin = true;
 #     extraGroups = [ "media" ];
 #     sshKeys = [ "ssh-ed25519 AAAA... me@laptop" ];
@@ -34,7 +34,7 @@ let
     "fish"
   ];
 
-  usedShells = lib.unique (lib.mapAttrsToList (_: u: u.shell) config.myusers);
+  usedShells = lib.unique (lib.mapAttrsToList (_: u: u.shell) config.me.users);
 
 in
 {
@@ -93,14 +93,14 @@ in
   config = {
     assertions = [
       {
-        assertion = config.myusers != { };
-        message = "Set `myusers` in your host file, otherwise nobody can log in.";
+        assertion = config.me.users != { };
+        message = "Set `me.users` in your host file, otherwise nobody can log in.";
       }
     ]
     ++ lib.mapAttrsToList (name: _: {
       assertion = builtins.pathExists (homeFile name);
-      message = "myusers.${name} needs a Home Manager file at configurations/home/${name}.nix";
-    }) config.myusers;
+      message = "me.users.${name} needs a Home Manager file at configurations/home/${name}.nix";
+    }) config.me.users;
 
     # For home-manager to work.
     # https://github.com/nix-community/home-manager/issues/4026#issuecomment-1565487545
@@ -119,7 +119,7 @@ in
           );
           openssh.authorizedKeys.keys = u.sshKeys;
         }
-    ) config.myusers;
+    ) config.me.users;
 
     # Names are static (they come from a fixed list). Only the values depend on the users.
     programs = lib.genAttrs shellsWithSystemModule (shell: {
@@ -135,11 +135,11 @@ in
       programs = lib.genAttrs (lib.attrNames shellPackages) (shell: {
         enable = lib.mkIf (u.shell == shell) (lib.mkDefault true);
       });
-    }) config.myusers;
+    }) config.me.users;
 
     nix = {
       # All users can add Nix caches.
-      settings.trusted-users = [ "root" ] ++ lib.attrNames config.myusers;
+      settings.trusted-users = [ "root" ] ++ lib.attrNames config.me.users;
 
       # nixos-unified sets this as a plain string, which current nixpkgs rejects.
       # A list at normal priority overrides its default.
