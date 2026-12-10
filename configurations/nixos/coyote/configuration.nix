@@ -17,11 +17,6 @@ in
     inputs.sops-nix.nixosModules.sops
   ];
 
-  boot.loader = {
-    systemd-boot.enable = true;
-    efi.canTouchEfiVariables = true;
-  };
-
   networking = {
     hostName = "coyote";
     networkmanager = {
@@ -29,62 +24,55 @@ in
       wifi.powersave = false;
     };
   };
-
-  # The base Tailscale setup lives in /modules/nixos/services/tailscale.nix
-  services.tailscale = {
-    useRoutingFeatures = "server";
-    extraSetFlags = [
-      "--advertise-exit-node"
-      "--accept-dns=false"
-    ];
-  };
-
-  time.timeZone = "America/Chicago";
-  i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "us";
 
-  sops.defaultSopsFile = ./secrets/secrets.yaml;
-  sops.defaultSopsFormat = "yaml";
-  sops.age.keyFile = "/home/upwrd/.config/sops/age/keys.txt";
+  sops = {
+    defaultSopsFile = ./secrets/secrets.yaml;
+    defaultSopsFormat = "yaml";
+    age.keyFile = "/home/upwrd/.config/sops/age/keys.txt";
 
-  environment = {
-    systemPackages = with pkgs; [
-      vim
-      git
-      kitty.terminfo
-    ];
-  };
-
-  # Key only login. Port 22 is opened once, here, for the LAN. Tailscale traffic is
-  # already allowed through its trusted interface, so SSH also works over the tailnet.
-  services.openssh = {
-    enable = true;
-    openFirewall = false;
-    settings = {
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
-      PermitRootLogin = "no";
-      AllowUsers = [ "upwrd" ];
-      MaxAuthTries = 3;
-      X11Forwarding = false;
-      # Drop dead sessions after about three minutes instead of leaving them hanging.
-      ClientAliveInterval = 60;
-      ClientAliveCountMax = 3;
-      PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+    secrets."caddy/env" = {
+      restartUnits = [ "caddy.service" ];
     };
   };
 
-  services.caddy = {
-    package = pkgs.caddy.withPlugins {
-      plugins = [ "github.com/caddy-dns/porkbun@v0.3.1" ];
-      hash = "sha256-YwOZ6e/k4kHk1b88MOejEr0Oa610ogeGPZc0QJxfek8";
+  services = {
+    # The base Tailscale setup lives in /modules/nixos/services/tailscale.nix
+    tailscale = {
+      useRoutingFeatures = "server";
+      extraSetFlags = [
+        "--advertise-exit-node"
+        "--accept-dns=false"
+      ];
     };
-    environmentFile = config.sops.secrets."caddy/env".path;
-    # Remove this line once everything works. Staging certificates are untrusted.
-    # acmeCA = "https://acme-staging-v02.api.letsencrypt.org/directory";
-  };
-  sops.secrets."caddy/env" = {
-    restartUnits = [ "caddy.service" ];
+
+    # Key only login. Tailscale traffic is already allowed through its trusted interface, so SSH works over the tailnet.
+    openssh = {
+      enable = true;
+      openFirewall = false;
+      settings = {
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        PermitRootLogin = "no";
+        AllowUsers = [ "upwrd" ];
+        MaxAuthTries = 3;
+        X11Forwarding = false;
+        # Drop dead sessions after about three minutes instead of leaving them hanging.
+        ClientAliveInterval = 60;
+        ClientAliveCountMax = 3;
+        PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+      };
+    };
+
+    caddy = {
+      package = pkgs.caddy.withPlugins {
+        plugins = [ "github.com/caddy-dns/porkbun@v0.3.1" ];
+        hash = "sha256-YwOZ6e/k4kHk1b88MOejEr0Oa610ogeGPZc0QJxfek8";
+      };
+      environmentFile = config.sops.secrets."caddy/env".path;
+      # Remove this line once everything works. Staging certificates are untrusted.
+      # acmeCA = "https://acme-staging-v02.api.letsencrypt.org/directory";
+    };
   };
 
   # Leave this at the release of the first install. Read `man configuration.nix` before changing it.

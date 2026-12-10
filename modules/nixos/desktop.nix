@@ -21,31 +21,38 @@ in
     # Compositor. This registers the "niri" session with the login screen and sets up
     # portals (screen sharing, file pickers) and the keyring.
     programs.niri.enable = true;
-    services.displayManager.defaultSession = "niri";
 
-    # Login manager. This turns on greetd and starts the Noctalia greeter, which lists the
-    # niri session. Use `noctalia msg greeter-sync` to copy your shell theme to it.
-    services.displayManager.noctalia-greeter.enable = true;
-    # Unlock the keyring with the login password.
-    security.pam.services.greetd.enableGnomeKeyring = true;
-
-    # Things Noctalia talks to (Wi-Fi, Bluetooth, battery and power profiles).
-    networking.networkmanager.enable = true;
-    hardware.bluetooth.enable = true;
     services = {
+      displayManager.defaultSession = "niri";
+
+      # Login manager. This turns on greetd and starts the Noctalia greeter, which lists the
+      # niri session. Use `noctalia msg greeter-sync` to copy your shell theme to it.
+      displayManager.noctalia-greeter.enable = true;
+
       upower.enable = true;
       power-profiles-daemon.enable = true;
       libinput.enable = true;
-    };
-    security.polkit.enable = true;
 
-    # Graphics and sound.
-    hardware.graphics.enable = lib.mkDefault true;
-    security.rtkit.enable = true;
-    services.pipewire = {
-      enable = true;
-      alsa.enable = true;
-      pulse.enable = true;
+      pipewire = {
+        enable = true;
+        alsa.enable = true;
+        pulse.enable = true;
+      };
+    };
+
+    # Things Noctalia talks to (Wi-Fi, Bluetooth, battery and power profiles).
+    networking.networkmanager.enable = true;
+    hardware = {
+      bluetooth.enable = true;
+      # Graphics and sound.
+      graphics.enable = lib.mkDefault true;
+    };
+
+    security = {
+      # Unlock the keyring with the login password.
+      pam.services.greetd.enableGnomeKeyring = true;
+      polkit.enable = true;
+      rtkit.enable = true;
     };
 
     # Noctalia draws its own icons, but text needs real fonts.

@@ -7,7 +7,7 @@
     ./pihole.nix
     ./llama.nix
     ./samba.nix
-    ./media.nix
+    ./navidrome.nix
     ./proxy.nix
   ];
 }

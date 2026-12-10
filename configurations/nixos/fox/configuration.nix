@@ -43,15 +43,6 @@
       "broadcom-sta" # aka wl
     ];
 
-  # UEFI boot loader
-  boot.loader = {
-    systemd-boot.enable = true;
-    efi = {
-      canTouchEfiVariables = true;
-
-    };
-  };
-
   networking = {
     hostName = "fox";
     networkmanager = {
@@ -62,27 +53,13 @@
       };
     };
     # The Wi-Fi interface of this machine
-    useDHCP = false;
+    useDHCP = true;
     interfaces.wlp3s0.useDHCP = true;
   };
   services.resolved.enable = true;
 
   # Do not hold up boot while waiting for the network.
   systemd.services.NetworkManager-wait-online.enable = false;
-
-  time.timeZone = "America/Chicago";
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  # Extra groups for the main user. The account itself comes from `myusers`.
-  users.users.upwrd.extraGroups = [
-    "networkmanager"
-    "wheel"
-  ];
-
-  environment.systemPackages = with pkgs; [
-    vim
-    git
-  ];
 
   # Leave this at the release of the first install. Read `man configuration.nix` before changing it.
   system.stateVersion = "20.09";

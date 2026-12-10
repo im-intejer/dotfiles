@@ -23,8 +23,8 @@ let
 
   shellPackages = {
     bash = pkgs.bashInteractive;
-    zsh = pkgs.zsh;
-    fish = pkgs.fish;
+    inherit (pkgs) zsh;
+    inherit (pkgs) fish;
   };
 
   # Shells that have a system-level `programs.<name>.enable` switch.

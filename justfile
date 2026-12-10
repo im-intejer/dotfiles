@@ -11,11 +11,6 @@ default:
 update:
   nix flake update
 
-# Apply the configuration of this machine (NixOS or macOS)
-[group('Main')]
-run:
-  nix run
-
 # Apply only the Home Manager config, for use as a package manager on any OS
 [group('Main')]
 home:

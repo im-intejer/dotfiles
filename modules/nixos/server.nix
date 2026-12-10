@@ -31,30 +31,26 @@ in
       RebootWatchdogSec = "10min";
     };
 
-    # Reboot ten seconds after a kernel panic or oops instead of sitting dead.
-    boot.kernel.sysctl = {
-      "kernel.panic" = 10;
-      "kernel.panic_on_oops" = 1;
+    boot = {
+      # Reboot ten seconds after a kernel panic or oops instead of sitting dead.
+      kernel.sysctl = {
+        "kernel.panic" = 10;
+        "kernel.panic_on_oops" = 1;
+      };
+
+      # Keep the (small, FAT) boot partition from filling up with old generations.
+      loader.systemd-boot.configurationLimit = 10;
+      tmp.cleanOnBoot = true;
     };
 
-    # Keep the (small, FAT) boot partition from filling up with old generations.
-    boot.loader.systemd-boot.configurationLimit = 10;
-    boot.tmp.cleanOnBoot = true;
+    services = {
 
-    # Disk hygiene. System level, so it runs without anyone being logged in.
-    nix.gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 14d";
+      journald.settings.Journal.SystemMaxUse = "500M";
+      fstrim.enable = true;
+
+      # Early warning for a dying drive. Check with `sudo smartctl -a /dev/nvme0n1`.
+      smartd.enable = true;
     };
-    # The system collector covers this machine, so turn off the per-user one in modules/home/gc.nix.
-    home-manager.sharedModules = [ { nix.gc.automatic = false; } ];
-    nix.optimise.automatic = true;
-    services.journald.settings.Journal.SystemMaxUse = "500M";
-    services.fstrim.enable = true;
-
-    # Early warning for a dying drive. Check with `sudo smartctl -a /dev/nvme0n1`.
-    services.smartd.enable = true;
 
     # Compressed swap in RAM, on top of the swap partition.
     zramSwap.enable = true;

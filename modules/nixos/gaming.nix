@@ -32,15 +32,17 @@ in
         "steam-run"
       ];
 
-    # This also turns on 32-bit graphics, 32-bit audio and the udev rules for controllers.
-    programs.steam = {
-      enable = true;
-      # remotePlay.openFirewall = true;             # Steam Remote Play
-      # localNetworkGameTransfers.openFirewall = true;  # Copy games between PCs on your LAN
-    };
+    programs = {
+      # This also turns on 32-bit graphics, 32-bit audio and the udev rules for controllers.
+      steam = {
+        enable = true;
+        # remotePlay.openFirewall = true;             # Steam Remote Play
+        # localNetworkGameTransfers.openFirewall = true;  # Copy games between PCs on your LAN
+      };
 
-    # In a game's Steam launch options use `gamemoderun %command%` or `gamescope -- %command%`.
-    programs.gamemode.enable = true;
-    programs.gamescope.enable = true;
+      # In a game's Steam launch options use `gamemoderun %command%` or `gamescope -- %command%`.
+      gamemode.enable = true;
+      gamescope.enable = true;
+    };
   };
 }

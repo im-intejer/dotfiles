@@ -1,6 +1,17 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.me.services.llama;
+  port = 8008;
+
+  hf = repo: file: {
+    hf-repo = repo;
+    hf-file = file;
+  };
 in
 {
   options.me.services.llama.enable = lib.mkEnableOption "llama.cpp server";
@@ -14,7 +25,7 @@ in
       settings = {
         # Loopback only. Caddy is the way in.
         host = "127.0.0.1";
-        port = 8008;
+        inherit port;
         models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
           "*" = {
             threads = 6;
@@ -27,34 +38,21 @@ in
             # n-gpu-layers = 2;
           };
 
-          "LFM3-Omni-2B" = {
-            hf-repo = "LiquidAI/LFM3-Omni-2B-GGUF";
-            hf-file = "LFM3-Omni-2B-Q4_K_M.gguf";
-          };
+          "LFM3-Omni-2B" = hf "LiquidAI/LFM3-Omni-2B-GGUF" "LFM3-Omni-2B-Q4_K_M.gguf";
 
-          "Phi-4-mini-instruct" = {
-            hf-repo = "unsloth/Phi-4-mini-instruct-GGUF";
-            hf-file = "Phi-4-mini-instruct-Q4_K_M.gguf";
-          };
+          "Phi-4-mini-instruct" = hf "unsloth/Phi-4-mini-instruct-GGUF" "Phi-4-mini-instruct-Q4_K_M.gguf";
 
-          "Qwen3.5-9B-Heretic" = {
-            hf-repo = "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF";
-            hf-file = "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_M.gguf";
-          };
+          "Qwen3.5-9B-Heretic" =
+            hf "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF" "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_M.gguf";
 
-          "Nemotron-3.5-Bolt-E4B" = {
-            hf-repo = "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB";
-            hf-file = "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf";
-          };
+          "Nemotron-3.5-Bolt-E4B" =
+            hf "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB" "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf";
 
-          "Qwen3.5-4B" = {
-            hf-repo = "unsloth/Qwen3.5-4B-GGUF";
-            hf-file = "Qwen3.5-4B-Q4_K_M.gguf";
-          };
+          "Qwen3.5-4B" = hf "unsloth/Qwen3.5-4B-GGUF" "Qwen3.5-4B-Q4_K_M.gguf";
         };
       };
     };
 
-    me.proxy.services.llama = 8008;
+    me.proxy.services.llama = port;
   };
 }

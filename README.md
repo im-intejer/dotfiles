@@ -47,8 +47,6 @@ Host folders hold only what is specific to one machine. Anything reusable lives 
 
 Web services listen on `127.0.0.1` only and register themselves in `me.proxy.services`. Caddy is the single way in, and it is the only web port in the firewall (80 and 443). Enabling a service gives it a subdomain with no other work.
 
-Some things cannot go through an HTTP proxy and keep their own firewall rules. These are DNS for Pi-hole (port 53), SMB for Samba and SSH.
-
 To add a service, create `modules/nixos/services/<name>.nix` with an `enable` option, bind it to `127.0.0.1`, set `me.proxy.services.<name> = <port>;` and add the file to `services/default.nix`. Then switch it on in the host file.
 
 ### DNS
@@ -57,16 +55,17 @@ Pi-hole answers every name under `me.proxy.domain` with `me.proxy.address` throu
 
 ### HTTPS
 
-Caddy issues certificates from its own CA (`tls internal`), so each client trusts the root once. It is at `/var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt` on coyote.
+HTTPS is provided by Porkbun
 
 ## Using it
 
 Run everything from a checkout of this repo. `just` lists the shortcuts.
 
 ```sh
-just run                 # apply to this machine
-just deploy-test coyote  # build here, test on a remote host without changing the boot default
+just apply hostname      # apply hostname's config to this machine
+just apply-test hostname # build here, test on local host without changing boot default
 just deploy coyote       # build here and switch a remote host
+just deploy-test remote  # build here, test on a remote host without changing the boot default
 just home                # Home Manager only, for any other OS
 just update              # refresh flake.lock
 ```

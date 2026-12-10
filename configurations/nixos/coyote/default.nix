@@ -2,7 +2,7 @@
 
 # Coyote is an HP EliteDesk 800 G4 running NixOS.
 
-{ flake, pkgs, ... }:
+{ flake, ... }:
 let
   inherit (flake) inputs;
   inherit (inputs) self;
@@ -38,13 +38,14 @@ in
       pihole.enable = true;
       llama.enable = true;
       samba.enable = true;
-      media.enable = true;
+      navidrome.enable = true;
     };
 
-    # Every service above that has a web UI gets <name>.home.arpa through Caddy.
+    # Every service above that has a web UI gets <name>.home.intejer.dev through Caddy.
     proxy = {
       enable = true;
       domain = "home.intejer.dev";
+
       # Found via tailscale ip -4
       address = "100.92.245.95";
       acme.dns = ''

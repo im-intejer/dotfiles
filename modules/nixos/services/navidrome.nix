@@ -1,14 +1,15 @@
 { config, lib, ... }:
 let
-  cfg = config.me.services.media;
+  cfg = config.me.services.navidrome;
   musicDir = "/srv/nas/media/music";
+  port = 4533;
 in
 {
-  options.me.services.media.enable = lib.mkEnableOption "Navidrome music server";
+  options.me.services.navidrome.enable = lib.mkEnableOption "Navidrome music server";
 
   config = lib.mkIf cfg.enable {
     users.groups.media = { };
-    users.users.navidrome.extraGroups = [ "media" ];
+    # users.users.navidrome.extraGroups = [ "media" ];
 
     systemd.tmpfiles.rules = [
       "d ${musicDir} 2775 root media -"
@@ -20,13 +21,13 @@ in
       # No openFirewall. Caddy is the way in.
       settings = {
         Address = "127.0.0.1";
-        Port = 4533;
+        Port = port;
         MusicFolder = musicDir;
         AutoImportPlaylists = true;
         Scanner.PurgeMissing = "full";
       };
     };
 
-    me.proxy.services.navidrome = 4533;
+    me.proxy.services.navidrome = port;
   };
 }

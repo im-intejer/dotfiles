@@ -14,41 +14,46 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd.availableKernelModules = [
-    "xhci_pci"
-    "ahci"
-    "nvme"
-    "usbhid"
-    "usb_storage"
-    "sd_mod"
-  ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
-  boot.extraModulePackages = [ ];
-
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/61d5fe8d-883c-4440-a6e4-23817e634169";
-    fsType = "ext4";
+  boot = {
+    initrd.availableKernelModules = [
+      "xhci_pci"
+      "ahci"
+      "nvme"
+      "usbhid"
+      "usb_storage"
+      "sd_mod"
+    ];
+    initrd.kernelModules = [ ];
+    kernelModules = [ "kvm-intel" ];
+    extraModulePackages = [ ];
   };
 
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/1518-A962";
-    fsType = "vfat";
-    options = [
-      "fmask=0077"
-      "dmask=0077"
-    ];
-  };
+  fileSystems = {
 
-  fileSystems."/srv/nas" = {
-    device = "/dev/disk/by-uuid/e10af522-4745-4dfa-8fb5-e6e90b63e65f";
-    fsType = "ext4";
-    options = [
-      "defaults"
-      "nofail"
-      "noatime"
-      "x-systemd.device-timeout=5s"
-    ];
+    "/" = {
+      device = "/dev/disk/by-uuid/61d5fe8d-883c-4440-a6e4-23817e634169";
+      fsType = "ext4";
+    };
+
+    "/boot" = {
+      device = "/dev/disk/by-uuid/1518-A962";
+      fsType = "vfat";
+      options = [
+        "fmask=0077"
+        "dmask=0077"
+      ];
+    };
+
+    "/srv/nas" = {
+      device = "/dev/disk/by-uuid/e10af522-4745-4dfa-8fb5-e6e90b63e65f";
+      fsType = "ext4";
+      options = [
+        "defaults"
+        "nofail"
+        "noatime"
+        "x-systemd.device-timeout=5s"
+      ];
+    };
   };
 
   swapDevices = [

@@ -65,7 +65,7 @@ in
     acme.dns = lib.mkOption {
       type = lib.types.nullOr lib.types.lines;
       default = null;
-      description = "Body of the Caddy `tls {dns ...}` directive. Null fallsback to `tls`";
+      description = "Body of the Caddy `tls {dns ...}` directive. Null fallsback to `tls internal`";
     };
 
     extraConfig = lib.mkOption {
