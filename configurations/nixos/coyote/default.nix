@@ -13,20 +13,20 @@ in
     ./configuration.nix
   ];
 
-  # Users on this machine. Each one needs configurations/home/<name>.nix
-  myusers.upwrd = {
-    admin = true;
-    extraGroups = [
-      "samba"
-      "media"
-    ];
-    shell = "zsh";
-    sshKeys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP8F0zWwhg4pmbR7m9NuiJIttD00J9QiSxJ8ps0/0W7u upwrd@fox"
-    ];
-  };
-
   me = {
+    # Users on this machine. Each one needs configurations/home/<name>.nix
+    users.upwrd = {
+      admin = true;
+      extraGroups = [
+        "samba"
+        "media"
+      ];
+      shell = "zsh";
+      sshKeys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP8F0zWwhg4pmbR7m9NuiJIttD00J9QiSxJ8ps0/0W7u upwrd@fox"
+      ];
+    };
+
     # Feature switches
     desktop.enable = false; # niri + Noctalia + graphical login screen
     gaming.enable = false; # Steam

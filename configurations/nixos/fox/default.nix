@@ -15,11 +15,13 @@ in
     ./configuration.nix
   ];
 
-  myusers.upwrd.admin = true;
   me = {
+    users.upwrd.admin = true;
+
     # Feature switches
     desktop.enable = true; # niri + Noctalia + graphical login screen
     gaming.enable = true; # Steam
     services.tailscale.enable = true;
+
   };
 }

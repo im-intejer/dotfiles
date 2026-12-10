@@ -11,6 +11,7 @@
 {
   imports = [
     ../common
+    ./base.nix
     ./desktop.nix
     ./gaming.nix
     ./server.nix

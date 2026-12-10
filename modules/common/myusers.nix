@@ -38,7 +38,7 @@ let
 
 in
 {
-  options.myusers = lib.mkOption {
+  options.me.users = lib.mkOption {
     default = { };
     description = "Users of this machine, keyed by username.";
     example = lib.literalExpression ''

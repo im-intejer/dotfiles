@@ -53,8 +53,8 @@
       };
     };
     # The Wi-Fi interface of this machine
-    useDHCP = true;
-    interfaces.wlp3s0.useDHCP = true;
+    # useDHCP = false;
+    # interfaces.wlp3s0.useDHCP = true;
   };
   services.resolved.enable = true;
 
