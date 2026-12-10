@@ -180,6 +180,8 @@ in
   imports = [
     inputs.niri.homeModules.niri
     inputs.noctalia.homeModules.default
+    ./kitty.nix
+    ./noctalia.nix
   ];
 
   config = lib.mkIf cfg.enable (
