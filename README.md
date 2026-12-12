@@ -1,6 +1,6 @@
 # dotfiles
 
-One flake for every Nix machine I control. It is built on [nixos-unified](https://nixos-unified.org), which wires each file under `configurations/` and `modules/` into a flake output automatically.
+One flake to rule them all. It uses [nixos-unified](https://nixos-unified.org) to wire each file under `configurations/` and `modules/` into a flake output automatically.
 
 ## Machines
 
@@ -8,8 +8,8 @@ Hostnames are mammals that reflect each machine's size and personality.
 
 | Host | Hardware | Role |
 | --- | --- | --- |
-| `fox` | 2017 MacBook Air | NixOS laptop with niri, Noctalia and Steam |
-| `coyote` | HP EliteDesk 800 G4 | Headless home server (Pi-hole, llama.cpp, Navidrome, Samba) |
+| `fox` | 2017 MacBook Air | NixOS laptop with niri and Noctalia |
+| `coyote` | HP EliteDesk 800 G4 | Headless home server |
 | `macbook` | Mac | nix-darwin plus the shared Home Manager setup |
 
 ## Layout
@@ -26,12 +26,12 @@ modules/
     desktop.nix                niri, Noctalia and the greetd login screen
     gaming.nix                 Steam, gamemode, gamescope
     server.nix                 headless self-recovery defaults
-    services/                  one module per service, plus the reverse proxy
+    services/                  one module per service
   darwin/                      reusable nix-darwin modules
   home/                        Home Manager modules, all loaded automatically
 ```
 
-Host folders hold only what is specific to one machine. Anything reusable lives in `modules/` behind an enable switch, so a host file reads as a list of switches.
+Host folders hold only what is specific to one machine. Reusable components live in `modules/` behind enable switches. Host files read as a list of switches.
 
 ## Switches
 
@@ -45,17 +45,13 @@ Host folders hold only what is specific to one machine. Anything reusable lives 
 
 ## Services and the reverse proxy
 
-Web services listen on `127.0.0.1` only and register themselves in `me.proxy.services`. Caddy is the single way in, and it is the only web port in the firewall (80 and 443). Enabling a service gives it a subdomain with no other work.
+Web services listen exclusively on `127.0.0.1` register themselves in `me.proxy.services`. Caddy is the only entryway, therefore, it owns the only web ports open in the firewall (80 and 443). Enabling a service gives it a subdomain with no other work.
 
 To add a service, create `modules/nixos/services/<name>.nix` with an `enable` option, bind it to `127.0.0.1`, set `me.proxy.services.<name> = <port>;` and add the file to `services/default.nix`. Then switch it on in the host file.
 
 ### DNS
 
 Pi-hole answers every name under `me.proxy.domain` with `me.proxy.address` through one wildcard record. Each client has to use coyote as its DNS server. Set that in the router's DHCP settings, or per device. Tailscale runs with `--accept-dns=false`, so tailnet devices need a manual resolver setting.
-
-### HTTPS
-
-HTTPS is provided by Porkbun
 
 ## Using it
 
