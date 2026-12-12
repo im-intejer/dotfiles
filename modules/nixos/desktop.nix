@@ -3,8 +3,6 @@
 #   login screen   greetd with the Noctalia greeter
 #   compositor     niri (Wayland)
 #   shell          Noctalia, configured per user in /modules/home/desktop.nix
-#
-# GNOME is intentionally absent. Nothing here pulls in X11 or GDM.
 {
   config,
   lib,

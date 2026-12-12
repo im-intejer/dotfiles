@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   terminal = lib.getExe config.programs.kitty.package;
@@ -158,7 +163,9 @@ in
     default = { };
     description = "Keybinds for noctalia";
   };
-  config = {
-    me.keybinds = binds;
-  };
+  config =
+    lib.mkIf config.me.desktop.enable
+    && pkgs.stdenv.hostPlatform.isLinux {
+      me.keybinds = binds;
+    };
 }
