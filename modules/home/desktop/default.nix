@@ -30,6 +30,7 @@ in
     inputs.noctalia.homeModules.default
     ./kitty.nix
     ./noctalia.nix
+    ./binds.nix
   ];
 
   config = lib.mkIf cfg.enable (
