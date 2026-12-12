@@ -20,6 +20,10 @@ in
         assertion = pkgs.stdenv.hostPlatform.isx86_64;
         message = "me.gaming.enable needs an x86_64 machine because Steam is x86 only.";
       }
+      {
+        assertion = config.me.desktop.enable;
+        message = "me.gaming.enable needs me.desktop.enable, since Steam relies on xwayland-satellite from the niri config.";
+      }
     ];
 
     # Steam is unfree. Allow just the packages it needs.

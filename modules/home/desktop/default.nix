@@ -16,11 +16,7 @@
 let
   inherit (flake) inputs;
   cfg = config.me.desktop;
-
-  # `osConfig` only exists when Home Manager is part of a NixOS or nix-darwin system.
-  onSystem = osConfig != null;
-
-  cornerRadius = 8.0;
+  onSystem = osConfig != null; # `osConfig` only exists when Home Manager is part of a NixOS or nix-darwin system.
 
 in
 {
@@ -30,7 +26,6 @@ in
     inputs.noctalia.homeModules.default
     ./kitty.nix
     ./noctalia.nix
-    ./binds.nix
     ./niri.nix
   ];
 
@@ -42,6 +37,11 @@ in
             assertion = pkgs.stdenv.hostPlatform.isLinux;
             message = "me.desktop.enable needs Linux. niri and Noctalia do not run on macOS.";
           }
+          {
+            assertion = !onSystem || (osConfig.me.desktop.enable or false);
+            message = "me.desktop.enable is on for this user, but the system desktop is off. Enable it in the host file.";
+          }
+
         ];
       }
 
