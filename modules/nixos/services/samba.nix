@@ -6,6 +6,9 @@
 }:
 let
   cfg = config.me.services.samba;
+  admins = lib.attrNames (lib.filterAttrs (_: u: u.admin) config.me.users);
+  inGroup = g: lib.attrNames (lib.filterAttrs (_: u: lib.elem g u.extraGroups) config.me.users);
+
 in
 {
   options.me.services.samba.enable = lib.mkEnableOption "Samba file shares for the NAS";
@@ -45,7 +48,7 @@ in
             "guest ok" = "no";
             "create mask" = "0644";
             "directory mask" = "0775";
-            "valid users" = "upwrd, @media";
+            "valid users" = lib.concatStringsSep ", " (inGroup "media");
           };
           mac-files = {
             path = "/srv/nas/mac";
@@ -54,7 +57,7 @@ in
             "guest ok" = "no";
             "create mask" = "0644";
             "directory mask" = "0775";
-            "valid users" = "upwrd";
+            "valid users" = lib.concatStringsSep ", " (inGroup "samba");
           };
         };
       };

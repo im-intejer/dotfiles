@@ -1,11 +1,12 @@
 {
   config,
+  flake,
   lib,
   pkgs,
   ...
 }:
 let
-  cfg = config.me.services.llama;
+  mkService = import (flake.self + /lib/mkService.nix) lib;
   port = 8008;
 
   hf = repo: file: {
@@ -13,12 +14,14 @@ let
     hf-file = file;
   };
 in
-{
-  options.me.services.llama.enable = lib.mkEnableOption "llama.cpp server";
+mkService config
+  {
+    name = "llama";
+    description = "llama.cpp AI server";
+    inherit port;
+  }
 
-  config = lib.mkIf cfg.enable {
-    hardware.graphics.enable = true;
-
+  {
     services.llama-cpp = {
       enable = true;
       package = pkgs.llama-cpp; # -vulkan doesn't work as well;
@@ -54,5 +57,4 @@ in
     };
 
     me.proxy.services.llama = port;
-  };
-}
+  }

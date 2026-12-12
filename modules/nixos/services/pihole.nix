@@ -1,12 +1,23 @@
-{ config, lib, ... }:
+{
+  config,
+  flake,
+  lib,
+  ...
+}:
 let
+  mkService = import (flake.self + /lib/mkService.nix) lib;
   cfg = config.me.services.pihole;
   port = 8080;
 in
-{
-  options.me.services.pihole.enable = lib.mkEnableOption "Pi-hole DNS filtering and web UI";
+mkService config
+  {
+    name = "pihole";
+    description = "Pi-hole DNS filtering and web UI";
+    inherit port;
+    upstream = "header_up Host {upstream_hostport}";
+  }
 
-  config = lib.mkIf cfg.enable {
+  {
     services.pihole-ftl = {
       enable = true;
 
@@ -36,8 +47,4 @@ in
       ports = [ "127.0.0.1:${toString port}" ];
     };
 
-    me.proxy.services.pihole = port;
-    me.proxy.upstreamConfig.pihole = "header_up Host {upstream_hostport}";
-
-  };
-}
+  }

@@ -10,6 +10,7 @@
 }:
 let
   inherit (flake) inputs;
+  admins = lib.attrNames (lib.filterAttrs (_: u: u.admin) config.me.users);
 in
 {
   imports = [
@@ -29,7 +30,7 @@ in
   sops = {
     defaultSopsFile = ./secrets/secrets.yaml;
     defaultSopsFormat = "yaml";
-    age.keyFile = "/home/upwrd/.config/sops/age/keys.txt";
+    age.keyFile = config.users.users.${lib.head admins}.home + "/.config/sops/age/keys.txt";
 
     secrets."caddy/env" = {
       restartUnits = [ "caddy.service" ];
@@ -54,7 +55,7 @@ in
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
         PermitRootLogin = "no";
-        AllowUsers = [ "upwrd" ];
+        AllowUsers = admins;
         MaxAuthTries = 3;
         X11Forwarding = false;
         # Drop dead sessions after about three minutes instead of leaving them hanging.
