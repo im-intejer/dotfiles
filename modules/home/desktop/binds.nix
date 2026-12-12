@@ -163,9 +163,7 @@ in
     default = { };
     description = "Keybinds for noctalia";
   };
-  config =
-    lib.mkIf config.me.desktop.enable
-    && pkgs.stdenv.hostPlatform.isLinux {
-      me.keybinds = binds;
-    };
+  config = {
+    me.keybinds = binds;
+  };
 }
