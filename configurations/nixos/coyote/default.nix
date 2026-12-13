@@ -2,7 +2,7 @@
 
 # Coyote is an HP EliteDesk 800 G4 running NixOS.
 
-{ flake, lib, ... }:
+{ config, flake, lib, ... }:
 let
   inherit (flake) inputs;
   inherit (inputs) self;
