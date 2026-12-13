@@ -8,6 +8,7 @@
   home.packages = [
     config.nix.package
   ];
+
   nix = {
 
     # To use the `nix` from `inputs.nixpkgs` on templates using the standalone `home-manager` template

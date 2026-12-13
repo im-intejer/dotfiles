@@ -32,9 +32,6 @@ in
     defaultSopsFormat = "yaml";
     age.keyFile = config.users.users.${lib.head admins}.home + "/.config/sops/age/keys.txt";
 
-    secrets."caddy/env" = {
-      restartUnits = [ "caddy.service" ];
-    };
   };
 
   services = {
@@ -65,15 +62,6 @@ in
       };
     };
 
-    caddy = {
-      package = pkgs.caddy.withPlugins {
-        plugins = [ "github.com/caddy-dns/porkbun@v0.3.1" ];
-        hash = "sha256-YwOZ6e/k4kHk1b88MOejEr0Oa610ogeGPZc0QJxfek8";
-      };
-      environmentFile = config.sops.secrets."caddy/env".path;
-      # Remove this line once everything works. Staging certificates are untrusted.
-      # acmeCA = "https://acme-staging-v02.api.letsencrypt.org/directory";
-    };
   };
 
   # Leave this at the release of the first install. Read `man configuration.nix` before changing it.

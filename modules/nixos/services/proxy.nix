@@ -7,7 +7,12 @@
 #
 # Names resolve through Pi-hole. When `me.proxy.address` is set, a wildcard record sends
 # every subdomain of `me.proxy.domain` to that address, so new services need no DNS work.
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  flake,
+  ...
+}:
 let
   cfg = config.me.proxy;
 
@@ -82,6 +87,8 @@ in
 
   };
 
+  imports = [ flake.inputs.sops-nix.nixosModules.sops ];
+
   config = lib.mkIf cfg.enable {
     assertions = [
       {
@@ -91,6 +98,11 @@ in
     ];
 
     services.caddy = {
+            package = pkgs.caddy.withPlugins {
+        plugins = [ "github.com/caddy-dns/porkbun@v0.3.1" ];
+        hash = "sha256-YwOZ6e/k4kHk1b88MOejEr0Oa610ogeGPZc0QJxfek8";
+      };
+
       enable = true;
       virtualHosts."*.${cfg.domain}".extraConfig = ''
         ${tlsConfig}
@@ -100,6 +112,11 @@ in
         }
       '';
     };
+
+    sops.secrets."caddy/env".restartUnits = [ "caddy.service" ];
+    services.caddy.environmentFile = lib.mkIf (
+      cfg.acme.dns != null
+    ) config.sops.secrets."caddy/env".path;
 
     # If I ever get my own router, then this can open for LAN access.
     # On shared wifi this is very dangerous.
