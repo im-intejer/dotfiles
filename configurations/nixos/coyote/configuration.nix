@@ -3,7 +3,6 @@
 # Options are documented in configuration.nix(5) and at https://search.nixos.org/options
 {
   config,
-  pkgs,
   flake,
   lib,
   ...

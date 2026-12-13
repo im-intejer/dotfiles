@@ -11,6 +11,7 @@
   config,
   lib,
   flake,
+  pkgs,
   ...
 }:
 let
@@ -96,40 +97,40 @@ in
         message = "me.proxy relies on Tailscale for access. Enable me.services.tailscale.";
       }
     ];
+    services = {
+      caddy = {
+        package = pkgs.caddy.withPlugins {
+          plugins = [ "github.com/caddy-dns/porkbun@v0.3.1" ];
+          hash = "sha256-YwOZ6e/k4kHk1b88MOejEr0Oa610ogeGPZc0QJxfek8";
+        };
 
-    services.caddy = {
-            package = pkgs.caddy.withPlugins {
-        plugins = [ "github.com/caddy-dns/porkbun@v0.3.1" ];
-        hash = "sha256-YwOZ6e/k4kHk1b88MOejEr0Oa610ogeGPZc0QJxfek8";
+        enable = true;
+        virtualHosts."*.${cfg.domain}".extraConfig = ''
+          ${tlsConfig}
+          ${routes}
+          handle {
+            abort
+          }
+        '';
+
+        environmentFile = lib.mkIf (cfg.acme.dns != null) config.sops.secrets."caddy/env".path;
       };
 
-      enable = true;
-      virtualHosts."*.${cfg.domain}".extraConfig = ''
-        ${tlsConfig}
-        ${routes}
-        handle {
-          abort
-        }
-      '';
+      # If I ever get my own router, then this can open for LAN access.
+      # On shared wifi this is very dangerous.
+      #
+      # # Caddy itself must be reachable. Everything behind it stays closed.
+      # networking.firewall.allowedTCPPorts = [
+      #   80
+      #   443
+      # ];
+
+      # Wildcard record. dnsmasq matches the domain and everything below it.
+      pihole-ftl.settings.misc.dnsmasq_lines = lib.mkIf (
+        cfg.address != null && config.services.pihole-ftl.enable
+      ) [ "address=/${cfg.domain}/${cfg.address}" ];
     };
 
     sops.secrets."caddy/env".restartUnits = [ "caddy.service" ];
-    services.caddy.environmentFile = lib.mkIf (
-      cfg.acme.dns != null
-    ) config.sops.secrets."caddy/env".path;
-
-    # If I ever get my own router, then this can open for LAN access.
-    # On shared wifi this is very dangerous.
-    #
-    # # Caddy itself must be reachable. Everything behind it stays closed.
-    # networking.firewall.allowedTCPPorts = [
-    #   80
-    #   443
-    # ];
-
-    # Wildcard record. dnsmasq matches the domain and everything below it.
-    services.pihole-ftl.settings.misc.dnsmasq_lines = lib.mkIf (
-      cfg.address != null && config.services.pihole-ftl.enable
-    ) [ "address=/${cfg.domain}/${cfg.address}" ];
   };
 }

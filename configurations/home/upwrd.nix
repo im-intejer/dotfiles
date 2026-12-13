@@ -3,7 +3,7 @@
 #   standalone       `just home`, or `nix run .#activate -- upwrd@localhost`
 #
 # The settings themselves live in /modules/home/*
-{ flake, pkgs, ... }:
+{ flake, ... }:
 let
   inherit (flake) inputs;
   inherit (inputs) self;
