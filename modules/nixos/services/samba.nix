@@ -1,30 +1,45 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ flake, config, lib, pkgs, ... }:
 let
+  mkService = import (flake.self + /lib/mkService.nix) lib;
   cfg = config.me.services.samba;
-  admins = lib.attrNames (lib.filterAttrs (_: u: u.admin) config.me.users);
-  inGroup = g: lib.attrNames (lib.filterAttrs (_: u: lib.elem g u.extraGroups) config.me.users);
-
 in
-{
-  options.me.services.samba.enable = lib.mkEnableOption "Samba file shares for the NAS";
+mkService config
+  {
+    name = "samba";
+    description = "Samba file shares for the NAS";
+    # No port here. SMB is not HTTP, so nothing registers with the proxy.
 
-  # SMB is not HTTP, so it cannot sit behind the reverse proxy and keeps its own firewall rules.
-  config = lib.mkIf cfg.enable {
+    options.shares = lib.mkOption {
+      default = { };
+      description = "Shares to export, keyed by share name.";
+      type = lib.types.attrsOf (
+        lib.types.submodule {
+          options = {
+            path = lib.mkOption {
+              type = lib.types.str;
+              description = "Directory to export.";
+            };
+            users = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [ ];
+              description = "Allowed users. Prefix a group name with @.";
+              example = [ "upwrd" "@media" ];
+            };
+          };
+        }
+      );
+    };
+  }
+  {
+    services.samba = {
+      enable = true;
+      openFirewall = false;
+      nmbd.enable = false;
+      package = pkgs.samba4Full;
 
-    services = {
-      samba = {
-        enable = true;
-        openFirewall = false;
-        nmbd.enable = false;
-
-        package = pkgs.samba4Full;
-
-        settings = {
+      settings = lib.mkMerge [
+        # Fixed settings that every share relies on.
+        {
           global = {
             "workgroup" = "WORKGROUP";
             "server string" = "nixos-nas";
@@ -41,27 +56,18 @@ in
             "fruit:delete_empty_adfiles" = "yes";
             "fruit:zero_file_id" = "yes";
           };
-          media = {
-            path = "/srv/nas/media";
-            browseable = "yes";
-            "read only" = "no";
-            "guest ok" = "no";
-            "create mask" = "0644";
-            "directory mask" = "0775";
-            "valid users" = lib.concatStringsSep ", " (inGroup "media");
-          };
-          mac-files = {
-            path = "/srv/nas/mac";
-            browseable = "yes";
-            "read only" = "no";
-            "guest ok" = "no";
-            "create mask" = "0644";
-            "directory mask" = "0775";
-            "valid users" = lib.concatStringsSep ", " (inGroup "samba");
-          };
-        };
-      };
+        }
 
+        # One section per entry in `shares`.
+        (lib.mapAttrs (_: share: {
+          inherit (share) path;
+          browseable = "yes";
+          "read only" = "no";
+          "guest ok" = "no";
+          "create mask" = "0644";
+          "directory mask" = "0775";
+          "valid users" = lib.concatStringsSep " " share.users;
+        }) cfg.shares)
+      ];
     };
-  };
-}
+  }

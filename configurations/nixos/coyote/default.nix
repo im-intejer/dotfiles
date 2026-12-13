@@ -2,10 +2,18 @@
 
 # Coyote is an HP EliteDesk 800 G4 running NixOS.
 
-{ flake, ... }:
+{ flake, lib, ... }:
 let
   inherit (flake) inputs;
   inherit (inputs) self;
+
+  hf = repo: file: {
+    inherit repo;
+    inherit file;
+  };
+
+  inGroup = g: lib.attrNames (lib.filterAttrs (_: u: lib.elem g u.extraGroups) config.me.users);
+
 in
 {
   imports = [
@@ -36,8 +44,38 @@ in
     services = {
       tailscale.enable = true;
       pihole.enable = true;
-      llama.enable = true;
-      samba.enable = true;
+      llama = {
+        enable = true;
+        models = {
+
+          "LFM3-Omni-2B" = hf "LiquidAI/LFM3-Omni-2B-GGUF" "LFM3-Omni-2B-Q4_K_M.gguf";
+
+          "Phi-4-mini-instruct" = hf "unsloth/Phi-4-mini-instruct-GGUF" "Phi-4-mini-instruct-Q4_K_M.gguf";
+
+          "Qwen3.5-9B-Heretic" =
+            hf "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF" "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_M.gguf";
+
+          "Nemotron-3.5-Bolt-E4B" =
+            hf "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB" "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf";
+
+          "Qwen3.5-4B" = hf "unsloth/Qwen3.5-4B-GGUF" "Qwen3.5-4B-Q4_K_M.gguf";
+
+        };
+      };
+      samba = {
+        enable = true;
+        shares = {
+          media = {
+            path = "/srv/nas/media";
+            users = inGroup "samba"
+            ;
+          };
+          mac-files = {
+            path = "/srv/nas/mac";
+            users = inGroup "samba";
+          };
+        };
+      };
       navidrome.enable = true;
     };
 
