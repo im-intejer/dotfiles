@@ -15,7 +15,6 @@ mkService config
     name = "beszel_agent";
     description = "Beszel data collection";
     inherit port;
-    domain_name = "beszel";
     imports = [ flake.inputs.sops-nix.nixosModules.sops ];
 
   }

@@ -13,6 +13,7 @@ mkService config
     name = "beszel_hub";
     description = "Beszel dashboard";
     inherit port;
+    domain_name = "beszel";
   }
   {
 
