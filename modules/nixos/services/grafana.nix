@@ -7,12 +7,15 @@
 let
   mkService = import (flake.self + /lib/mkService.nix) lib;
   port = 3000;
+  secret_key = config.sops.secrets."services/grafana/secret_key".path;
 in
 mkService config
   {
     name = "grafana";
     description = "Dashboarding tool";
     inherit port;
+
+    imports = [ flake.inputs.sops-nix.nixosModules.sops ];
   }
   {
     services.grafana = {
@@ -23,7 +26,7 @@ mkService config
         # enforce_domain = true;
         # root_url = "grafana." + config.me.proxy.domain;
         security = {
-          secret_key = config.sops.secrets."grafana/secret_key".path;
+          inherit secret_key;
         };
       };
 

@@ -5,8 +5,11 @@ lib: config:
   port ? null,
   upstream ? null,
   options ? { },
+  imports ? [ ],
 }:
 body: {
+  inherit imports;
+  
   options.me.services.${name} = {
     enable = lib.mkEnableOption description;
   }
