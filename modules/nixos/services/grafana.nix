@@ -12,7 +12,7 @@ in
 mkService config
   {
     name = "grafana";
-    description = "Dashboarding tool";
+    description = "Dashboardtool";
     inherit port;
 
     imports = [ flake.inputs.sops-nix.nixosModules.sops ];
@@ -25,9 +25,10 @@ mkService config
 
     services.grafana = {
       enable = true;
+      addr = "127.0.0.1";
+      port = port;
+      domain = "grafana." + config.me.proxy.domain;
       settings = {
-        http_addr = "127.0.0.1";
-        http_port = port;
         security.secret_key = "$__file{${secret_key}}";
 
       };

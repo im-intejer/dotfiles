@@ -81,7 +81,11 @@ in
         };
       };
       navidrome.enable = true;
-      grafana.enable = true;
+
+      
+      # grafana.enable = true;
+      # prometheus.enable = true;
+      beszel.enable = true;
     };
 
     # Every service above that has a web UI gets <name>.home.intejer.dev through Caddy.

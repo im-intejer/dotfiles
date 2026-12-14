@@ -11,7 +11,7 @@ let
 in
 mkService config
   {
-    name = "Prometheus";
+    name = "prometheus";
     description = "Service data aggregator";
     inherit port;
   }
@@ -26,6 +26,17 @@ mkService config
           port = systemd_export_port;
         };
       };
+
+      scrapeConfigs = [
+        {
+          job_name = "chrysalis";
+          static_configs = [
+            {
+              targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.node.port}" ];
+            }
+          ];
+        }
+      ];
 
     };
   }
