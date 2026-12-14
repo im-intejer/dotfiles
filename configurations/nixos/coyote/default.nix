@@ -82,7 +82,6 @@ in
       };
       navidrome.enable = true;
 
-      
       # grafana.enable = true;
       # prometheus.enable = true;
       beszel.enable = true;

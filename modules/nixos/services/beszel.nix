@@ -17,10 +17,14 @@ mkService config
     description = "Beszel dashboard";
     inherit port;
 
-     imports = [ flake.inputs.sops-nix.nixosModules.sops ];
+    imports = [ flake.inputs.sops-nix.nixosModules.sops ];
 
   }
   {
+    
+    sops.secrets."services/beszel/token" = {
+    };
+
     services.beszel.hub = {
       enable = true;
       inherit port;
@@ -29,13 +33,14 @@ mkService config
     services.beszel.agent = {
       enable = true;
       environment = {
-      LISTEN = agent_port;
-      HUB_URL = "http://127.0.0.1:${port}";
-      KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDzJR0NGbsflQxSo5o//GUJIHANTg+AMYqACSBPLiECx";
-      TOKEN = token; # Paste your token here
-    };
+        LISTEN = toString agent_port;
+        HUB_URL = "http://127.0.0.1:${toString port}";
+        KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDzJR0NGbsflQxSo5o//GUJIHANTg+AMYqACSBPLiECx";
+        TOKEN = token; 
+      };
 
-      
+      smartmon.enable = true;
+
     };
 
   }
