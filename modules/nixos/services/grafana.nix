@@ -18,31 +18,19 @@ mkService config
     imports = [ flake.inputs.sops-nix.nixosModules.sops ];
   }
   {
+    sops.secrets."services/grafana/secret_key" = {
+      owner = "grafana";
+      restartUnits = [ "grafana.service" ];
+    };
+
     services.grafana = {
       enable = true;
       settings = {
         http_addr = "127.0.0.1";
         http_port = port;
-        # enforce_domain = true;
-        # root_url = "grafana." + config.me.proxy.domain;
-        security = {
-          inherit secret_key;
-        };
+        security.secret_key = "$__file{${secret_key}}";
+
       };
-
-      # declarativePlugins = with pkgs.grafanaPlugins; [ ];
-
-      # provision = {
-      #   enable = true;
-      #   dashboards.settings.providers = [
-      #     {
-      #       name = "default";
-      #       disableDeletion = true;
-      #       options.path = "/var/lib/grafana/dashboards";
-      #     }
-      #   ];
-
-      # };
 
     };
   }

@@ -9,7 +9,7 @@ lib: config:
 }:
 body: {
   inherit imports;
-  
+
   options.me.services.${name} = {
     enable = lib.mkEnableOption description;
   }

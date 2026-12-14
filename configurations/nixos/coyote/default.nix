@@ -2,7 +2,12 @@
 
 # Coyote is an HP EliteDesk 800 G4 running NixOS.
 
-{ config, flake, lib, ... }:
+{
+  config,
+  flake,
+  lib,
+  ...
+}:
 let
   inherit (flake) inputs;
   inherit (inputs) self;
@@ -67,8 +72,7 @@ in
         shares = {
           media = {
             path = "/srv/nas/media";
-            users = inGroup "samba"
-            ;
+            users = inGroup "samba";
           };
           mac-files = {
             path = "/srv/nas/mac";

@@ -1,4 +1,10 @@
-{ flake, config, lib, pkgs, ... }:
+{
+  flake,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   mkService = import (flake.self + /lib/mkService.nix) lib;
   cfg = config.me.services.samba;
@@ -23,7 +29,10 @@ mkService config
               type = lib.types.listOf lib.types.str;
               default = [ ];
               description = "Allowed users. Prefix a group name with @.";
-              example = [ "upwrd" "@media" ];
+              example = [
+                "upwrd"
+                "@media"
+              ];
             };
           };
         }
