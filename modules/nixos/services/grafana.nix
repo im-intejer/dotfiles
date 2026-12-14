@@ -20,8 +20,8 @@ mkService config
       settings = {
         http_addr = "127.0.0.1";
         http_port = port;
-        enforce_domain = true;
-        domain = config.me.proxy.domain;
+        # enforce_domain = true;
+        # root_url = "grafana." + config.me.proxy.domain;
         security = {
           secret_key = config.sops.secrets."grafana/secret_key".path;
         };
