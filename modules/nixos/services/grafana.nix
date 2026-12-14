@@ -22,6 +22,9 @@ mkService config
         http_port = port;
         enforce_domain = true;
         domain = config.me.proxy.domain;
+        security = {
+          secret_key = config.sops.secrets."grafana/secret_key".path;
+        };
       };
 
       # declarativePlugins = with pkgs.grafanaPlugins; [ ];

@@ -7,7 +7,7 @@
     # Nix tooling
     omnix
     cachix
-    nil # Nix language server
+    nixd # Nix language server
     nix-info
     nixfmt-tree
 
