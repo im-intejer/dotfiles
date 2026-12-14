@@ -30,6 +30,7 @@ in
     pubkeys.ssh = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDzJR0NGbsflQxSo5o//GUJIHANTg+AMYqACSBPLiECx";
 
     # Users on this machine. Each one needs configurations/home/<name>.nix
+
     users.upwrd = {
       admin = true;
       extraGroups = [

@@ -1,4 +1,4 @@
-{ config, lib, ... }: {
+{ lib, ... }: {
   options.me.pubkeys = {
     ssh = lib.mkOption {
       type = lib.types.str;
@@ -7,10 +7,4 @@
       description = "SSH public key of this machine";
     };
   };
-  config = {
-    me.pubkeys = {
-      ssh = lib.mkDefault "";
-    };
-  };
-
 }

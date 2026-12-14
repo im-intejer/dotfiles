@@ -15,7 +15,7 @@ mkService config
     name = "beszel_agent";
     description = "Beszel data collection";
     inherit port;
-
+    domain_name = "beszel";
     imports = [ flake.inputs.sops-nix.nixosModules.sops ];
 
   }
@@ -27,7 +27,7 @@ mkService config
       enable = true;
       environment = {
         LISTEN = toString port;
-        HUB_URL = "http://127.0.0.1:${toString port}";
+        HUB_URL = "beszel" + config.me.proxy.domain; #"http://127.0.0.1:${toString port}";
         KEY = config.me.pubkeys.ssh;
         TOKEN = token;
       };
