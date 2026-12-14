@@ -20,8 +20,6 @@
     age
     sops
 
-    just
-
     # For larping.
     fastfetch
   ];
