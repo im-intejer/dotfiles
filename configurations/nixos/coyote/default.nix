@@ -27,6 +27,8 @@ in
   ];
 
   me = {
+    pubkeys.ssh = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDzJR0NGbsflQxSo5o//GUJIHANTg+AMYqACSBPLiECx";
+
     # Users on this machine. Each one needs configurations/home/<name>.nix
     users.upwrd = {
       admin = true;
@@ -82,7 +84,8 @@ in
       };
       navidrome.enable = true;
 
-      beszel.enable = true;
+      beszel_hub.enable = true;
+      beszel_agent.enable = true;
     };
 
     # Every service above that has a web UI gets <name>.home.intejer.dev through Caddy.

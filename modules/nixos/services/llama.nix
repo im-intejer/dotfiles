@@ -35,7 +35,6 @@ mkService config
       enable = true;
       package = pkgs.llama-cpp; # -vulkan doesn't work as well;
       settings = {
-        # Loopback only. Caddy is the way in.
         host = "127.0.0.1";
         inherit port;
         models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" (
