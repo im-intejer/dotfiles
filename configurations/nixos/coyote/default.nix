@@ -87,6 +87,8 @@ in
 
       beszel_hub.enable = true;
       beszel_agent.enable = true;
+
+      signal_cli.enable = true;
     };
 
     # Every service above that has a web UI gets <name>.home.intejer.dev through Caddy.

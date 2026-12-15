@@ -39,7 +39,7 @@ mkService config
       );
     };
   }
-  {
+  (_: {
     services.samba = {
       enable = true;
       openFirewall = false;
@@ -79,4 +79,4 @@ mkService config
         }) cfg.shares)
       ];
     };
-  }
+  })

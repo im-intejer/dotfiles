@@ -12,6 +12,12 @@ let
   domain_extension = if domain_name != null then domain_name else name;
   port = config.me.ports.${name} or null;
 in
+assert lib.assertMsg (lib.isFunction body) ''
+  mkService for "${name}" expects its body to be a function taking `port`, for example
+    mkService { name = "${name}"; description = "..."; } (port: { ... })
+  but it received a value of type "${builtins.typeOf body}". Wrap the body in `port:`, even if it does not use the port.
+'';
+
 {
   inherit imports;
 
@@ -22,7 +28,7 @@ in
 
   config = lib.mkIf config.me.services.${name}.enable (
     lib.mkMerge [
-      (lib.optionalAttrs (port != null) {
+      (lib.mkIf (port != null) {
         me.proxy.services.${domain_extension} = port;
       })
       (lib.optionalAttrs (upstream != null) { me.proxy.upstreamConfig.${domain_extension} = upstream; })

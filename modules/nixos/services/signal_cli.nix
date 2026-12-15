@@ -9,7 +9,7 @@ let
 in
 mkService config
   {
-    name = "Signal-cli";
+    name = "signal_cli";
     description = "Interface to send Signal messages";
   }
 
