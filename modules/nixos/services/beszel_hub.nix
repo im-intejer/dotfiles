@@ -16,7 +16,6 @@ mkService config
     domain_name = "beszel";
   }
   {
-
     services.beszel.hub = {
       enable = true;
       inherit port;

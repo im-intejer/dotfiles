@@ -6,7 +6,7 @@
 }:
 let
   mkService = import (flake.self + /lib/mkService.nix) lib;
-  port = 8080;
+  port = config.me.ports.pihole;
 in
 mkService config
   {
