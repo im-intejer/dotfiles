@@ -23,9 +23,9 @@ mkService config
       enable = true;
       environment = {
         LISTEN = toString port;
-        HUB_URL = "beszel" + config.me.proxy.domain;
+        HUB_URL ="https://beszel.${config.me.proxy.domain}";
         KEY = config.me.pubkeys.ssh;
-        TOKEN = token;
+        TOKEN_FILE = token;
       };
 
       smartmon.enable = true;
