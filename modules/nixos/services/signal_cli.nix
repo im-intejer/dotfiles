@@ -19,7 +19,6 @@ mkService config
       podman = {
         enable = true;
         dockerCompat = true;
-        defaultNetwork.settings.dns_enabled = true;
       };
 
       oci-containers = {
@@ -39,7 +38,9 @@ mkService config
           environment = {
             MODE = "native";
             PORT = toString port;
-          };
+          };      # No aardvark-dns on this machine, since Pi-hole owns port 53.
+      extraOptions = [ "--dns=1.1.1.1" ];
+
         };
       };
     };
