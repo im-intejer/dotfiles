@@ -96,6 +96,15 @@ in
         assertion = config.me.services.tailscale.enable;
         message = "me.proxy relies on Tailscale for access. Enable me.services.tailscale.";
       }
+
+      {
+        assertion =
+          let
+            ports = lib.attrValues config.me.ports;
+          in
+          lib.length ports == lib.length (lib.unique ports);
+        message = "Two services in me.ports share the same port number.";
+      }
     ];
     services = {
       caddy = {

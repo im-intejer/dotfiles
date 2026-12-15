@@ -7,15 +7,13 @@
 let
   mkService = import (flake.self + /lib/mkService.nix) lib;
   musicDir = "/srv/nas/media/music";
-  port = 4533;
 in
 mkService config
   {
     name = "navidrome";
     description = "Navidrome music server";
-    inherit port;
   }
-  {
+  (port: {
     users.groups.media = { };
     services.navidrome = {
       enable = true;
@@ -26,4 +24,4 @@ mkService config
         MusicFolder = musicDir;
       };
     };
-  }
+  })

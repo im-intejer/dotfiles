@@ -8,14 +8,11 @@
 let
   mkService = import (flake.self + /lib/mkService.nix) lib;
   cfg = config.me.services.llama;
-  port = 8008;
-
 in
 mkService config
   {
     name = "llama";
     description = "llama.cpp AI server";
-    inherit port;
     options.models = lib.mkOption {
       default = { };
       description = "Models to serve, keyed by the name shown in the API.";
@@ -29,6 +26,7 @@ mkService config
       );
     };
   }
+  (port:
 
   {
     services.llama-cpp = {
@@ -59,4 +57,4 @@ mkService config
       };
     };
 
-  }
+  })
