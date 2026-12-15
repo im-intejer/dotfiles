@@ -15,23 +15,23 @@ mkService config
     proxy = false;
   }
   (port: {
+    users.groups.signalc = { };
+
+    users.users.signalc = {
+      group = "signalc";
+      isSystemUser = true;
+      linger = true;
+      # Podman stores everything in the user's home
+      home = "/var/lib/signalc";
+      createHome = true;
+      # needs to be enabled before Podman's first run as the user
+      autoSubUidGidRange = true;
+    };
+
     virtualisation = {
       podman = {
         enable = true;
         dockerCompat = true;
-      };
-
-      users.groups.signalc = { };
-
-      users.users.signalc = {
-        group = "signalc";
-        isSystemUser = true;
-        linger = true;
-        # Podman stores everything in the user's home
-        home = "/var/lib/signalc";
-        createHome = true;
-        # needs to be enabled before Podman's first run as the user
-        autoSubUidGidRange = true;
       };
 
       oci-containers = {
@@ -40,6 +40,7 @@ mkService config
           podman.user = "signalc"; # run Podman under the service user
           user = "signalc";
           extraOptions = [
+            "--dns=1.1.1.1"
             "--userns=keep-id"
           ];
 
@@ -58,7 +59,6 @@ mkService config
             MODE = "native";
             PORT = toString port;
           }; # No aardvark-dns on this machine, since Pi-hole owns port 53.
-          extraOptions = [ "--dns=1.1.1.1" ];
 
         };
       };
