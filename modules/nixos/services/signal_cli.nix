@@ -15,19 +15,6 @@ mkService config
     proxy = false;
   }
   (port: {
-    users.groups.signalc = { };
-
-    users.users.signalc = {
-      group = "signalc";
-      isSystemUser = true;
-      linger = true;
-      # Podman stores everything in the user's home
-      home = "/var/lib/signalc";
-      createHome = true;
-      # needs to be enabled before Podman's first run as the user
-      autoSubUidGidRange = true;
-    };
-
     virtualisation = {
       podman = {
         enable = true;
@@ -37,11 +24,8 @@ mkService config
       oci-containers = {
         backend = "podman";
         containers.signalc = {
-          podman.user = "signalc"; # run Podman under the service user
-          user = "signalc";
           extraOptions = [
             "--dns=1.1.1.1"
-            "--userns=keep-id"
           ];
 
           # Pin this to a specific release tag once you have it working.
@@ -52,7 +36,7 @@ mkService config
           ports = [ "127.0.0.1:${toString port}:${toString port}" ];
 
           volumes = [
-            "/var/lib/signal-cli:/home/.local/share/signal-cli"
+            "/var/lib/signal-cli:/home/.local/share/signalc"
           ];
 
           environment = {
