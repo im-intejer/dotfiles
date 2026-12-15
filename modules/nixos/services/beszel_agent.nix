@@ -19,17 +19,24 @@ mkService config
 
     sops.secrets."services/beszel/token" = { };
 
+    # The agent reads container stats from Podman's Docker-compatible socket.
+    virtualisation.podman.enable = true;
+
     services.beszel.agent = {
       enable = true;
       environment = {
         LISTEN = toString port;
-        HUB_URL ="https://beszel.${config.me.proxy.domain}";
+        HUB_URL = "https://beszel.${config.me.proxy.domain}";
         KEY = config.me.pubkeys.ssh;
         TOKEN_FILE = token;
+        DOCKER_HOST = "unix:///run/podman/podman.sock";
       };
 
       smartmon.enable = true;
 
     };
+
+    systemd.services.beszel-agent.serviceConfig.SupplementaryGroups = [ "podman" ];
+
 
   })
