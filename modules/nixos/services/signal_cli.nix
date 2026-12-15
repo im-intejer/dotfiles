@@ -21,9 +21,28 @@ mkService config
         dockerCompat = true;
       };
 
+      users.groups.signalc = { };
+
+      users.users.signalc = {
+        group = "signalc";
+        isSystemUser = true;
+        linger = true;
+        # Podman stores everything in the user's home
+        home = "/var/lib/signalc";
+        createHome = true;
+        # needs to be enabled before Podman's first run as the user
+        autoSubUidGidRange = true;
+      };
+
       oci-containers = {
         backend = "podman";
-        containers.signal-api = {
+        containers.signalc = {
+          podman.user = "signalc"; # run Podman under the service user
+          user = "signalc";
+          extraOptions = [
+            "--userns=keep-id"
+          ];
+
           # Pin this to a specific release tag once you have it working.
           image = "docker.io/bbernhard/signal-cli-rest-api:latest";
           autoStart = true;
@@ -38,8 +57,8 @@ mkService config
           environment = {
             MODE = "native";
             PORT = toString port;
-          };      # No aardvark-dns on this machine, since Pi-hole owns port 53.
-      extraOptions = [ "--dns=1.1.1.1" ];
+          }; # No aardvark-dns on this machine, since Pi-hole owns port 53.
+          extraOptions = [ "--dns=1.1.1.1" ];
 
         };
       };
