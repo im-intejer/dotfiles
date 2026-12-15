@@ -4,6 +4,7 @@ lib: config:
   domain_name ? null,
   description,
   upstream ? null,
+  proxy ? true,
   options ? { },
   imports ? [ ],
 }:
@@ -28,10 +29,10 @@ assert lib.assertMsg (lib.isFunction body) ''
 
   config = lib.mkIf config.me.services.${name}.enable (
     lib.mkMerge [
-      (lib.mkIf (port != null) {
+      (lib.mkIf (port != null && proxy) {
         me.proxy.services.${domain_extension} = port;
       })
-      (lib.optionalAttrs (upstream != null) { me.proxy.upstreamConfig.${domain_extension} = upstream; })
+      (lib.optionalAttrs (upstream != null && proxy) { me.proxy.upstreamConfig.${domain_extension} = upstream; })
       (body port)
     ]
   );
